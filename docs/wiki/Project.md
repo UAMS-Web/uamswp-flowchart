@@ -1,11 +1,10 @@
-Where the template is developed, why it is the way it is, and how to report a problem.
+Where the plugin is developed, why it is the way it is, and how to report a problem.
 
-**In a plugin made from this template:** replace `UAMS-Web/wordpress-plugin-template` in these links with the plugin's repository.
-
-- [Report a problem](https://github.com/UAMS-Web/wordpress-plugin-template/issues): an issue in the repository, with what happened and what you expected.
-- [Contributing](https://github.com/UAMS-Web/wordpress-plugin-template/blob/main/CONTRIBUTING.md): the path from an issue to a merged pull request, and the checks to run first.
-- [Decision log](https://github.com/UAMS-Web/wordpress-plugin-template/blob/main/docs/DECISIONS.md): the decisions that have closed, with their reasons and the alternatives rejected. Read it before reopening a settled choice.
-- [Repository](https://github.com/UAMS-Web/wordpress-plugin-template): the code, and `docs/wiki/`, where these pages are edited.
+- [Report a problem](https://github.com/UAMS-Web/uamswp-flowchart/issues): an issue in the repository, with what happened and what you expected.
+- [Contributing](https://github.com/UAMS-Web/uamswp-flowchart/blob/main/CONTRIBUTING.md): the path from an issue to a merged pull request, and the checks to run first.
+- [Build spec](https://github.com/UAMS-Web/uamswp-flowchart/blob/main/docs/SPEC.md): what v1 does, its build order and its acceptance criteria.
+- [Decision log](https://github.com/UAMS-Web/uamswp-flowchart/blob/main/docs/DECISIONS.md): the decisions that have closed, with their reasons and the alternatives rejected. Read it before reopening a settled choice. Its first entries are the plugin template's, kept as history.
+- [Repository](https://github.com/UAMS-Web/uamswp-flowchart): the code, and `docs/wiki/`, where these pages are edited.
 
 ## Editing these pages
 

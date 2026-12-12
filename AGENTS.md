@@ -1,8 +1,9 @@
 # Agent notes
 
-This repository is a GitHub template for UAMS-Web WordPress plugins. It is not a sync target: the sync delivers shared skills and rules to a plugin once that plugin is onboarded.
+This repository is the UAMSWP Flowchart plugin: one dynamic block, `uamswp/flowchart`, that shows a process entered as steps as a numbered text version and a chart drawn from the same steps. It was made from the WordPress plugin template, whose shared skills and rules arrived with it; it is not yet onboarded to the shared sync.
 
-- Read `README.md` for the layout and commands, and `docs/DECISIONS.md` before changing a settled choice.
+- Read `docs/SPEC.md` before building anything: it fixes what v1 does, the build order, and the hard gate on the chart pipeline. Read `README.md` for the layout and commands, and `docs/DECISIONS.md` before changing a settled choice.
+- The plugin has no build step. The editor script is written against the `wp` globals with `createElement`, and its `index.asset.php` is written by hand.
 - Everything the plugin runs is listed in the keep-list in `.gitattributes`. A new runtime folder needs its `-export-ignore` line, and `composer check:archive` must pass.
 - The unit suite (Pest) never loads WordPress. The integration suite (PHPUnit 9.6) has its own `composer.json` in `tests/Integration/` and drops its test database's tables on every run.
 

@@ -6,21 +6,22 @@
 
 declare(strict_types=1);
 
-namespace UAMSWeb\PluginTemplate;
+namespace UAMSWeb\Flowchart;
 
 defined('ABSPATH') || exit;
 
 final class Plugin
 {
+    /** The block's name, as block.json declares it. */
+    public const BLOCK = 'uamswp/flowchart';
+
     /**
      * Register every hook the plugin uses.
      */
     public static function boot(): void
     {
         add_action('init', [self::class, 'load_textdomain']);
-        add_action('admin_menu', [Settings::class, 'register_page']);
-        add_action('admin_init', [Settings::class, 'register_setting']);
-        add_action('admin_post_'.Settings::ACTION, [Settings::class, 'handle_save']);
+        add_action('init', [self::class, 'register_block']);
     }
 
     /**
@@ -32,10 +33,21 @@ final class Plugin
     public static function load_textdomain(): void
     {
         load_plugin_textdomain(
-            'uams-plugin-template',
+            'uamswp-flowchart',
             false,
-            dirname(plugin_basename(UAMS_PLUGIN_TEMPLATE_FILE)).'/languages'
+            dirname(plugin_basename(UAMSWP_FLOWCHART_FILE)).'/languages'
         );
+    }
+
+    /**
+     * Register the Flowchart block from its block.json.
+     *
+     * WordPress reads the name, the editor script and the text domain from
+     * block.json, and loads the editor script's translations from that text domain.
+     */
+    public static function register_block(): void
+    {
+        register_block_type(dirname(UAMSWP_FLOWCHART_FILE).'/blocks/flowchart');
     }
 
     /**
@@ -47,7 +59,7 @@ final class Plugin
      */
     public static function activate(): void
     {
-        add_option('uams_plugin_template_version', UAMS_PLUGIN_TEMPLATE_VERSION, '', false);
+        add_option('uamswp_flowchart_version', UAMSWP_FLOWCHART_VERSION, '', false);
     }
 
     /**
@@ -55,6 +67,6 @@ final class Plugin
      */
     public static function deactivate(): void
     {
-        wp_clear_scheduled_hook('uams_plugin_template_cron');
+        wp_clear_scheduled_hook('uamswp_flowchart_cron');
     }
 }
