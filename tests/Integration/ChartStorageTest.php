@@ -100,11 +100,15 @@ final class ChartStorageTest extends IntegrationTestCase
     {
         $this->logInWithoutUnfilteredHtml();
 
-        // The control: a script in an ordinary string attribute is removed, with
-        // its text, so the filters the claim rests on are running.
+        // The control: the tags of a script in an ordinary string attribute are
+        // removed, so the filters the claim rests on are running. WordPress 7.0
+        // keeps the script's text and 7.2 removes it too, so only the tags are
+        // asserted.
         $saved = $this->saveAndReadBack(['title' => 'Steps<script>alert(1)</script>']);
 
-        $this->assertSame('Steps', $saved['title']);
+        $this->assertIsString($saved['title']);
+        $this->assertStringStartsWith('Steps', $saved['title']);
+        $this->assertStringNotContainsString('<', $saved['title']);
     }
 
     public function test_a_base64_chart_survives_byte_for_byte(): void

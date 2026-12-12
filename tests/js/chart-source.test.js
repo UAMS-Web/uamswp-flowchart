@@ -62,7 +62,8 @@ test( 'case 1: no hostile label carries anything Mermaid reads as syntax', () =>
 
 	for ( const label of found ) {
 		assert.doesNotMatch( label, /["<>]/, label );
-		assert.doesNotMatch( label, /-->/, label );
+		// Mermaid's arrow, read as a link between nodes.
+		assert.ok( ! label.includes( '-->' ), label );
 		assert.doesNotMatch( label, /%%/, label );
 		assert.doesNotMatch( label, /[#&]#?[A-Za-z0-9]+;/, label );
 		assert.doesNotMatch( label, /^`/, label );
@@ -74,7 +75,7 @@ test( 'case 1: the control for the hostile check finds what it looks for', () =>
 	const raw = fixture( 'hostile' ).steps[ 0 ].title + ' --> %% #35; `';
 
 	assert.match( raw, /["<>]/ );
-	assert.match( raw, /-->/ );
+	assert.ok( raw.includes( '-->' ) );
 	assert.match( raw, /%%/ );
 	assert.match( raw, /[#&]#?[A-Za-z0-9]+;/ );
 } );

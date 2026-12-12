@@ -23,6 +23,8 @@ defined('ABSPATH') || exit;
 final readonly class ChartImage
 {
     /** The largest SVG shown, in bytes. */
+    // A constant is evaluated at compile time, before coverage starts; ChartImageTest asserts its value.
+    // @pest-mutate-ignore: IncrementInteger,DecrementInteger
     public const MAX_BYTES = 204_800;
 
     /** The SVG namespace a chart's root element must be in. */
@@ -58,7 +60,7 @@ final readonly class ChartImage
      */
     public static function fromAttribute(mixed $value): ?self
     {
-        if (! is_string($value) || $value === '') {
+        if (! is_string($value)) {
             return null;
         }
 
@@ -109,6 +111,8 @@ final readonly class ChartImage
 
         $root = $document->documentElement;
 
+        // A document that loaded always has a root element; the check is for the type.
+        // @pest-mutate-ignore: InstanceOfToTrue
         if (! $root instanceof DOMElement || $root->localName !== 'svg' || $root->namespaceURI !== self::SVG_NAMESPACE) {
             return null;
         }
@@ -149,14 +153,17 @@ final readonly class ChartImage
     }
 
     /**
-     * A `width` or `height` value in pixels, rounded up, or zero when it is not a plain or pixel length.
+     * A `width` or `height` value in pixels, rounded up, or null when it is not a plain or pixel length.
+     *
+     * The cast reads the number at the start of the value, past any leading
+     * whitespace, so it needs no capture of its own.
      */
-    private static function length(string $value): int
+    private static function length(string $value): ?int
     {
-        if (preg_match('/^\s*(\d+(?:\.\d+)?)\s*(?:px)?\s*$/', $value, $match) !== 1) {
-            return 0;
+        if (preg_match('/^\s*\d+(?:\.\d+)?\s*(?:px)?\s*$/', $value) !== 1) {
+            return null;
         }
 
-        return (int) ceil((float) $match[1]);
+        return (int) ceil((float) $value);
     }
 }
