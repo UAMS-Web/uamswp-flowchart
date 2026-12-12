@@ -6,7 +6,7 @@
  * Written to work unchanged in a plugin built from the template: the main file is found by
  * its header, and nothing here names the template's slug or prefix.
  *
- * @see uams-plugin-template.php
+ * @see uamswp-flowchart.php
  */
 
 declare(strict_types=1);

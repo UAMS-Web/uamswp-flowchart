@@ -1,13 +1,10 @@
-The UAMS Plugin Template is the starting point for a UAMS-Web WordPress plugin. A plugin made from it passes the shared WordPress standard on its first commit.
+UAMSWP Flowchart adds the Flowchart block to UAMS WordPress sites. An editor enters a title and an ordered list of steps, and the block shows them as a numbered text version and a chart drawn from the same steps. The plugin is being built: this version registers an empty block, and the [build spec](https://github.com/UAMS-Web/uamswp-flowchart/blob/main/docs/SPEC.md) sets out what follows.
 
-This wiki holds the long-form documentation: renaming the template, the task guides, the reference and troubleshooting. The [README](https://github.com/UAMS-Web/wordpress-plugin-template#readme) keeps the overview, what is in the repository, how to create a plugin from the template, and the development commands.
-
-**In a plugin made from this template:** these pages arrive with it in `docs/wiki/`. Replace this paragraph and the one above with what the plugin does and who it is for, delete [Renaming the template](Renaming-the-template.md) once the rename is done, and keep the other pages as a starting point: each one says which parts a new plugin replaces. Keep Home, the sidebar and the footer listing the same pages under the same labels.
+This wiki holds the long-form documentation: the task guides, the reference and troubleshooting. The [README](https://github.com/UAMS-Web/uamswp-flowchart#readme) keeps the overview, the requirements, installation and the development commands. Guides for editors are added as the block gains its editor.
 
 ## Getting started
 
-- [Create a plugin from this template (README)](https://github.com/UAMS-Web/wordpress-plugin-template#create-a-plugin-from-this-template): the steps from **Use this template** to a green first commit.
-- [Renaming the template](Renaming-the-template.md): every name to replace, and the rules for choosing the namespace.
+- [Installation (README)](https://github.com/UAMS-Web/uamswp-flowchart#installation): deploy and activate the plugin.
 
 ## Guides
 
@@ -22,8 +19,7 @@ This wiki holds the long-form documentation: renaming the template, the task gui
 ## Reference
 
 - [Continuous integration](Continuous-integration.md): the jobs in `ci.yml`, the shared chain it calls, and the `CI` check.
-- [The settings example](The-settings-example.md): the example screen and the security pattern it shows.
 
 ## Project
 
-- [Project](Project.md): where the template is developed, the decision log, and how to report a problem.
+- [Project](Project.md): where the plugin is developed, the decision log, and how to report a problem.

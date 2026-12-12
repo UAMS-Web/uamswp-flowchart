@@ -1,6 +1,6 @@
 {
-    "name": "uams-web/uams-plugin-template",
-    "description": "The starting point for a UAMS-Web WordPress plugin.",
+    "name": "uams-web/uamswp-flowchart",
+    "description": "The Flowchart block for UAMS WordPress sites: a process entered as steps and shown as text and a chart.",
     "type": "wordpress-plugin",
     "license": "GPL-3.0-or-later",
     "require": {
@@ -19,8 +19,8 @@
     },
     "autoload-dev": {
         "psr-4": {
-            "UAMSWeb\\PluginTemplate\\": "includes/",
-            "UAMSWeb\\PluginTemplate\\Tests\\": "tests/"
+            "UAMSWeb\\Flowchart\\": "includes/",
+            "UAMSWeb\\Flowchart\\Tests\\": "tests/"
         }
     },
     "config": {
