@@ -6,7 +6,7 @@
 
 declare(strict_types=1);
 
-namespace UAMSWeb\PluginTemplate\Tests\Support;
+namespace UAMSWeb\Flowchart\Tests\Support;
 
 use WP_UnitTest_Factory;
 use WP_UnitTestCase;

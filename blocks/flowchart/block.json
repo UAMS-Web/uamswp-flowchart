@@ -1,0 +1,24 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "uamswp/flowchart",
+	"title": "Flowchart",
+	"category": "widgets",
+	"icon": "networking",
+	"description": "A process shown as numbered steps, with a chart drawn from the same steps.",
+	"keywords": [
+		"flowchart",
+		"process",
+		"steps",
+		"decision",
+		"referral"
+	],
+	"textdomain": "uamswp-flowchart",
+	"supports": {
+		"html": false,
+		"anchor": true,
+		"className": true,
+		"align": false
+	},
+	"editorScript": "file:./index.js"
+}
