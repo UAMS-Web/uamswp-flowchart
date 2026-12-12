@@ -45,9 +45,9 @@ final class PluginTest extends IntegrationTestCase
         $this->assertContains('wp-block-editor', $script->deps);
     }
 
-    public function test_the_block_renders_nothing_on_the_front_end(): void
+    public function test_a_block_with_no_steps_renders_nothing_on_the_front_end(): void
     {
-        $this->assertSame('', trim(do_blocks('<!-- wp:uamswp/flowchart /-->')));
+        $this->assertSame('', trim(do_blocks('<!-- wp:uamswp/flowchart {"title":"Untouched"} /-->')));
     }
 
     public function test_activation_records_the_version_and_uninstall_is_the_only_remover(): void

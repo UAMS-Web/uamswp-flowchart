@@ -4,7 +4,10 @@
     "scripts": {
         "spell": "node scripts/spell.mjs",
         "test:js": "node --test \"tests/js/*.test.js\"",
-        "test:chart": "node tests/chart/check.mjs"
+        "test:chart": "node tests/chart/check.mjs",
+        "a11y:render": "php tests/a11y/render.php build/a11y",
+        "a11y:check": "node tests/a11y/check.mjs build/a11y",
+        "test:a11y": "npm run a11y:render && npm run a11y:check"
     },
     "devDependencies": {
         "axe-core": "4.14.1",

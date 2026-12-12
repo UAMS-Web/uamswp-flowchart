@@ -14,11 +14,46 @@
 		"referral"
 	],
 	"textdomain": "uamswp-flowchart",
+	"attributes": {
+		"title": {
+			"type": "string",
+			"default": ""
+		},
+		"headingLevel": {
+			"type": "integer",
+			"default": 2
+		},
+		"intro": {
+			"type": "string",
+			"default": ""
+		},
+		"steps": {
+			"type": "array",
+			"default": []
+		},
+		"chart": {
+			"type": "string",
+			"default": ""
+		},
+		"chartFingerprint": {
+			"type": "string",
+			"default": ""
+		},
+		"backgroundColor": {
+			"type": "string",
+			"default": "bg-auto"
+		},
+		"contentWidth": {
+			"type": "string",
+			"default": "wide"
+		}
+	},
 	"supports": {
 		"html": false,
 		"anchor": true,
 		"className": true,
 		"align": false
 	},
-	"editorScript": "file:./index.js"
+	"editorScript": "file:./index.js",
+	"style": "file:./style.css"
 }
