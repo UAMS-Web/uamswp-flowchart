@@ -1,0 +1,46 @@
+{
+	"simple": {
+		"fingerprint": "62c1a12b92ae1d7be3d1808ff8a1424bd5a9142c3b57a0041c478fbf420d42f6",
+		"mermaid": "flowchart TD\n  s1(\"Check in at the front desk\")\n  s2(\"Fill out the screening form\")\n  s3([\"Get your shot\"])\n  s1 --> s2\n  s2 --> s3\n  classDef default fill:#FAF8F9,stroke:#9D2235,stroke-width:2px,color:#212121\n  linkStyle default stroke:#5D5B5C,stroke-width:2px\n"
+	},
+	"decision": {
+		"fingerprint": "7100d356a1eb2d3dec2e99d8593bc7995bda71ced43228cbf4be61962ab6afe5",
+		"mermaid": "flowchart TD\n  s1{\"Do you have a fever over 101 degrees?\"}\n  s2([\"Call the clinic today\"])\n  s3([\"Rest and check again tomorrow\"])\n  s1 -- \"Yes\" --> s2\n  s1 -- \"No\" --> s3\n  classDef default fill:#FAF8F9,stroke:#9D2235,stroke-width:2px,color:#212121\n  linkStyle default stroke:#5D5B5C,stroke-width:2px\n"
+	},
+	"referral": {
+		"fingerprint": "9582b42a91f651d38a2c2d76bf73a4cacc435f190fa37084e444bd7122669033",
+		"mermaid": "flowchart TD\n  s1(\"Talk to your primary care provider\")\n  s2{\"Do you have a referral?\"}\n  s3(\"Ask for a referral\")\n  s4([\"Schedule your visit\"])\n  s1 --> s2\n  s2 -- \"Yes\" --> s4\n  s2 -- \"No\" --> s3\n  s3 --> s2\n  classDef default fill:#FAF8F9,stroke:#9D2235,stroke-width:2px,color:#212121\n  linkStyle default stroke:#5D5B5C,stroke-width:2px\n"
+	},
+	"loop": {
+		"fingerprint": "f257f473f47cb5f11fe989f3ab8f0a96a02d9ca67ccac54d07d5e7a3a5e3cec2",
+		"mermaid": "flowchart TD\n  s1(\"Fill out the form\")\n  s2{\"Is the form complete?\"}\n  s3([\"Submit the form\"])\n  s1 --> s2\n  s2 -- \"Yes\" --> s3\n  s2 -- \"No\" --> s1\n  classDef default fill:#FAF8F9,stroke:#9D2235,stroke-width:2px,color:#212121\n  linkStyle default stroke:#5D5B5C,stroke-width:2px\n"
+	},
+	"limits": {
+		"fingerprint": "cbb8e9ce7f86f3421d6be9330fe94193c0f740965d334e523af0de4066b6f9cb",
+		"mermaid": "flowchart TD\n  s1(\"Step number 1\")\n  s2{\"Which campus are you visiting?\"}\n  s3(\"Step number 3\")\n  s4(\"Step number 4\")\n  s5(\"Step number 5\")\n  s6(\"Step number 6\")\n  s7(\"Step number 7\")\n  s8(\"Step number 8\")\n  s9(\"Step number 9\")\n  s10(\"Step number 10\")\n  s11(\"Step number 11\")\n  s12(\"Step number 12\")\n  s13(\"Step number 13\")\n  s14(\"Step number 14\")\n  s15(\"Step number 15\")\n  s16(\"Step number 16\")\n  s17(\"Step number 17\")\n  s18(\"Step number 18\")\n  s19(\"Step number 19\")\n  s20(\"Step number 20\")\n  s21(\"Step number 21\")\n  s22([\"Step number 22\"])\n  s1 --> s2\n  s2 -- \"Little Rock\" --> s3\n  s2 -- \"Fayetteville\" --> s4\n  s2 -- \"Texarkana\" --> s5\n  s2 -- \"Jonesboro\" --> s6\n  s2 -- \"Fort Smith\" --> s7\n  s3 --> s4\n  s4 --> s5\n  s5 --> s6\n  s6 --> s7\n  s7 --> s8\n  s8 --> s9\n  s9 --> s10\n  s10 --> s11\n  s11 --> s12\n  s12 --> s13\n  s13 --> s14\n  s14 --> s15\n  s15 --> s16\n  s16 --> s17\n  s17 --> s18\n  s18 --> s19\n  s19 --> s20\n  s20 --> s21\n  s21 --> s22\n  classDef default fill:#FAF8F9,stroke:#9D2235,stroke-width:2px,color:#212121\n  linkStyle default stroke:#5D5B5C,stroke-width:2px\n"
+	},
+	"invalid": {
+		"fingerprint": "6dc5893e80fe569c45f5f7c0d11a391ec350c265207269b3d410c29bb9c01b11",
+		"mermaid": "flowchart TD\n  s1(\"Start here\")\n  s2{\"Choose a path\"}\n  s3{\"One choice only\"}\n  s4(\"\u2060\")\n  s5([\"Nobody points here\"])\n  s1 --> s2\n  s2 -- \"This way\" --> s3\n  s3 -- \"Only\" --> s4\n  s4 --> s5\n  classDef default fill:#FAF8F9,stroke:#9D2235,stroke-width:2px,color:#212121\n  linkStyle default stroke:#5D5B5C,stroke-width:2px\n"
+	},
+	"only-loop": {
+		"fingerprint": "572bb8ff02f11cf01f1ae07392ef1db7eddeb7a5c60adab77efe9e58c2a1cfe5",
+		"mermaid": "flowchart TD\n  s1(\"Go to the next step\")\n  s2(\"Go back\")\n  s1 --> s2\n  s2 --> s1\n  classDef default fill:#FAF8F9,stroke:#9D2235,stroke-width:2px,color:#212121\n  linkStyle default stroke:#5D5B5C,stroke-width:2px\n"
+	},
+	"hostile": {
+		"fingerprint": "c4c0f15105ec2b7c16445d7fbcbd76bef9f97954fa3e703a6a0f849f9c0bde60",
+		"mermaid": "flowchart TD\n  s1(\"\u2039script\u203aalert(1)\u2039/script\u203a \u201cStep\u201d [one]\")\n  s2{\"\u2060`Decide` {now} --\u203a #\u2060lt; end\"}\n  s3([\"click h1 \u201cjavascript:alert(1)\u201d & style h1 fill:#f00\"])\n  s4([\"%\u2060%{init: {\u201ctheme\u201d:\u201cdark\u201d}}%\u2060% \u2039/text\u203a\u2039text\u203a\"])\n  s1 --> s2\n  s2 -- \"\u201cYes\u201d \u2039b\u203a\" --> s3\n  s2 -- \"[No] --\u203a `x` #\u206035;\" --> s4\n  classDef default fill:#FAF8F9,stroke:#9D2235,stroke-width:2px,color:#212121\n  linkStyle default stroke:#5D5B5C,stroke-width:2px\n"
+	},
+	"long-text": {
+		"fingerprint": "b3bde6bc8bc290423bd17bcc0c32c7ffb2fe4c2549080b16ce49bc5862f4a467",
+		"mermaid": "flowchart TD\n  s1(\"Confirm your appointment time with the scheduling office a day before your visit\")\n  s2{\"Is your procedure covered by Arkansas Medicaid or by another insurance plan Is y\"}\n  s3([\"Call the Medicaid line to confirm coverage for the procedure and the stay Call t\"])\n  s4([\"Call your insurer to confirm coverage for the procedure and the hospital stay Ca\"])\n  s1 --> s2\n  s2 -- \"Insured through Arkansas Medicaid\" --> s3\n  s2 -- \"Insured another way\" --> s4\n  classDef default fill:#FAF8F9,stroke:#9D2235,stroke-width:2px,color:#212121\n  linkStyle default stroke:#5D5B5C,stroke-width:2px\n"
+	},
+	"stale": {
+		"fingerprint": "3d022d9b7b376b42218faf5b09be28172637b7bcd96a15b3ed75ad583decdff7",
+		"mermaid": "flowchart TD\n  s1(\"Check in\")\n  s2([\"See the doctor\"])\n  s1 --> s2\n  classDef default fill:#FAF8F9,stroke:#9D2235,stroke-width:2px,color:#212121\n  linkStyle default stroke:#5D5B5C,stroke-width:2px\n"
+	},
+	"low-contrast": {
+		"fingerprint": "aa07a88dbf829bf722e6aaada06125f5bfa443f692ebdd2548b746463b9e7aa2",
+		"mermaid": "flowchart TD\n  s1([\"Pale step\"])\n  classDef default fill:#FAF8F9,stroke:#9D2235,stroke-width:2px,color:#212121\n"
+	}
+}

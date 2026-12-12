@@ -1,0 +1,20 @@
+{
+	"title": "Planted failure",
+	"headingLevel": 2,
+	"intro": "",
+	"steps": [
+		{
+			"id": "c1",
+			"title": "Pale step",
+			"details": "",
+			"type": "next",
+			"next": "",
+			"choices": []
+		}
+	],
+	"chart": "",
+	"chartFingerprint": "",
+	"backgroundColor": "bg-auto",
+	"contentWidth": "wide",
+	"className": "uamswp-fc-test-low-contrast"
+}
