@@ -163,3 +163,19 @@ Entries run oldest first, so a new entry is appended to the end of the file. Eve
 **Rejected.** A rule keeping a namespace free of WordPress functions: every class here (`Plugin`, `Settings`) is WordPress glue by design, so there is nothing to protect. `toBeFinal`: both classes are already final, but a template author may reasonably want an extendable class. The chained form `arch('name')->expect(...)`: PHPStan reports `method.notFound` on it; the closure form with a statement body passes PHPStan and counts its assertions (a returned arrow function reported the test as risky).
 
 **Companion.** https://github.com/UAMS-Web/wordpress-plugin-template/issues/90
+
+## 2026-12-11 The Flowchart block: steps as data, Mermaid at save, department editors, public before the build (#1)
+
+**Decision.**
+
+- **Editors fill in steps; they never draw.** The block stores a title and an ordered list of steps (title, details, "Next step" or "Decision", and choices that point to other steps). The text version and the chart are both drawn from those steps.
+- **The chart is drawn by Mermaid when the post is saved.** The editor generates a Mermaid definition from the steps, renders it to SVG, and stores it base64-encoded in a block attribute with a fingerprint of the steps it was drawn from. The page shows it as a decorative `<img>` data URI only when the fingerprint matches, so the published page runs no script and a stale chart is never shown.
+- **Department editors are in the audience**, not only the web team. The editor carries starter templates, help text on every field and plain error messages.
+- **The repository goes public once the template rename and the repository settings are done**, before build work starts.
+- `docs/SPEC.md` carries the data model, the save-time checks, the text version markup, the chart pipeline and the accessibility contract.
+
+**Why.** Referral and intake processes branch and rejoin, which Mermaid lays out automatically and hand-built HTML boxes would not. The steps are the stored data, so the chart is an output that can be regenerated or replaced without editors redoing their content. Storing the SVG as markup would not survive a save by anyone without `unfiltered_html`, which on a multisite is everyone but super admins, because WordPress runs block attribute strings through `wp_kses`; base64 holds no markup for it to strip, and showing the SVG only as an image keeps a tampered attribute from running script. The step-field design exists so non-technical editors can use it, and the added guidance is small. A public repository runs CI on every pull request at no cost from the first build pull request.
+
+**Rejected.** HTML and CSS boxes and arrows (branches that rejoin and loops need hand-built layout; kept as the fallback if the chart pipeline fails its gate). Storing the SVG as markup in the post (stripped on save by `wp_kses`). Widening the `post` allowed-tags list to admit SVG (changes what every editor can put in every post). Inline SVG on the page (a tampered attribute could reach the page's script and styles). The web team as the only audience. Keeping the repository private until the block works (the local runner as the only gate).
+
+**Companion.** https://github.com/UAMS-Web/uamswp-flowchart/issues/1 and `docs/SPEC.md`
