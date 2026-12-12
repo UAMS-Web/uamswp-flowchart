@@ -6,7 +6,7 @@ name: CI
 #
 # The organization variable `RUN_REMOTE_CI` is the switch (UAMS-Web/uams-claude-skills#1016).
 # A public repository does not receive it, so every job runs on every pull request. A private
-# repository does: unless the value is `true`, `checks`, `legs`, `integration` and `spell` are
+# repository does: unless the value is `true`, `checks`, `legs`, `integration`, `spell` and `chart` are
 # skipped before a runner is dispatched, and `CI` reports success after printing that no chain
 # ran. That success is not a gate, so a private repository must not require `CI` in a ruleset
 # while the variable is off. The test is `repository.private` or the value `true`, because an
@@ -25,6 +25,9 @@ name: CI
 #
 # `spell` runs cspell with the repository's `cspell.json` and `project-words.txt` (`npm run spell`).
 #
+# `chart` runs the chart pipeline's Node tests and its Chrome check (`npm run test:js`,
+# `npm run test:chart`).
+#
 # `legs` calls the shared `runner-legs.yml`, which checks that the call's run put every job on the
 # runners its classification names. `integration` stays here as a plain job beside the call, because its MySQL service and
 # WordPress download are not in the chain (UAMS-Web/uams-claude-skills#607).
@@ -32,7 +35,7 @@ name: CI
 # The last job, `CI`, is the one check a ruleset requires from this workflow (with the two
 # pull-request-body checks, `Attribution footer` and `Closing keywords`; not in a private
 # repository while the switch is off). It `needs:` the
-# call, `legs`, `integration` and `spell`, runs `if: always()`, and fails unless every needed job reports
+# call, `legs`, `integration`, `spell` and `chart`, runs `if: always()`, and fails unless every needed job reports
 # `success`: a `skipped` or `cancelled` job fails it (the switch above is the one exception). The call ends in a `Chain result` job
 # that needs every job in the chain, so `checks` is `success` only when each of them
 # succeeded. Adding a plain job here means adding it to the `needs:` list of `CI`; the
@@ -151,10 +154,28 @@ jobs:
       - run: npm ci
       - run: npm run spell
 
+  # The chart pipeline (docs/SPEC.md, section 7, cases 1 to 3): the editor's pure scripts under
+  # `node --test`, then Mermaid's committed build in Chrome, which `ubuntu-latest` carries.
+  # playwright-core brings no browser, and the check finds `google-chrome` on PATH.
+  chart:
+    name: Chart pipeline
+    if: ${{ !github.event.repository.private || vars.RUN_REMOTE_CI == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run test:js
+      - run: npm run test:chart
+
   # The one check a ruleset requires from this workflow.
   ci:
     name: CI
-    needs: [checks, legs, integration, spell]
+    needs: [checks, legs, integration, spell, chart]
     if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 5

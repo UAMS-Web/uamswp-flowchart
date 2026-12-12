@@ -1,0 +1,27 @@
+{
+	"title": "A flowchart whose chart is out of date",
+	"headingLevel": 2,
+	"intro": "",
+	"steps": [
+		{
+			"id": "s1",
+			"title": "Check in",
+			"details": "",
+			"type": "next",
+			"next": "",
+			"choices": []
+		},
+		{
+			"id": "s2",
+			"title": "See the doctor",
+			"details": "",
+			"type": "next",
+			"next": "",
+			"choices": []
+		}
+	],
+	"chart": "PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iNDAiIHZpZXdCb3g9IjAgMCAxMjAgNDAiPjx0ZXh0IHg9IjQiIHk9IjI0Ij5PbGQgY2hhcnQ8L3RleHQ+PC9zdmc+",
+	"chartFingerprint": "40ae30172051401b8ea589ed1618f72b93cc7a7806c5ac2f4ff9a214ee58885f",
+	"backgroundColor": "bg-auto",
+	"contentWidth": "wide"
+}

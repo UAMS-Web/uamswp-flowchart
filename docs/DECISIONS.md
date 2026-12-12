@@ -179,3 +179,17 @@ Entries run oldest first, so a new entry is appended to the end of the file. Eve
 **Rejected.** HTML and CSS boxes and arrows (branches that rejoin and loops need hand-built layout; kept as the fallback if the chart pipeline fails its gate). Storing the SVG as markup in the post (stripped on save by `wp_kses`). Widening the `post` allowed-tags list to admit SVG (changes what every editor can put in every post). Inline SVG on the page (a tampered attribute could reach the page's script and styles). The web team as the only audience. Keeping the repository private until the block works (the local runner as the only gate).
 
 **Companion.** https://github.com/UAMS-Web/uamswp-flowchart/issues/1 and `docs/SPEC.md`
+
+## 2026-12-12 Chart labels written as typed, not as entity codes; two test dependencies (#6)
+
+**Decision.**
+
+- **Phase 1 gate case 1 is revised and passes.** A label is written as typed inside double quotes, with only what Mermaid would read as syntax changed (straight quotes to curly quotes, `<` and `>` to `‹` and `›`, word joiners in `%%`, a leading backtick and entity-like text, control characters to spaces). The case now requires that Mermaid parses every fixture and every printable ASCII character in a title, that each label shows as typed apart from those changes, and that no chart holds a `script`, `foreignObject` or `on*` attribute.
+- **`playwright-core` 1.66.0 and `axe-core` 4.14.1 are approved as development dependencies.** They drive the chart check and the accessibility check in Chrome, locally and in CI, and are not in the download.
+
+**Why.** The case's original wording rested on an assumption the gate disproved: with `htmlLabels: false`, which keeps `foreignObject` out of the chart, Mermaid 12.4.1 shows `#35;` and the like as typed, so "Call #5" would read "Call &#35;5". `&lt;` does decode, but Mermaid breaks a long word one character at a time and an entity split across two lines shows as typed. What the case protects, that no title can change the diagram's syntax or put markup in the chart, is checked directly, and the check fails when the label rules are switched off. The two packages are the versions the Infographic uses, and the spec's checks name both tools.
+
+**Rejected.** Falling back to an HTML and CSS chart: the pipeline works, and the fallback would rebuild the layout Mermaid does for branches that rejoin. Removing punctuation from chart labels: the chart would read differently from the list for no gain in safety. HTML labels (`htmlLabels: true`): they put `foreignObject` in the SVG, which the spec rules out.
+
+**Companion.** https://github.com/UAMS-Web/uamswp-flowchart/issues/6 and https://github.com/UAMS-Web/uamswp-flowchart/pull/13
+

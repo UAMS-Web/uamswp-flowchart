@@ -134,7 +134,7 @@ tests/
 ### How the chart is made, stored and shown
 
 1. **In the editor**, whenever the steps change and pass the checks, `mermaid-source.js` turns them into a Mermaid `flowchart TD` definition and Mermaid renders it to an SVG string. Mermaid is loaded the first time a Flowchart block mounts in the editor, not on every editor screen. The editor shows the new chart in its preview.
-2. **The definition is generated, never typed.** Node ids are `s1`, `s2` and so on by position. Each label is written in double quotes with every character outside letters, digits and spaces written as a Mermaid entity code (`#35;`), so no step title can change the diagram's syntax. Decisions are diamonds, next steps are rounded boxes, ends are stadium shapes, and each choice label is an edge label.
+2. **The definition is generated, never typed.** Node ids are `s1`, `s2` and so on by position. Each label is written as typed inside double quotes, with only the characters Mermaid would read as something other than text changed: a straight double quote becomes a curly one, `<` and `>` become `‹` and `›`, a word joiner (U+2060) breaks up `%%`, a leading backtick and anything that starts an entity, and control characters become spaces. No step title can change the diagram's syntax. (Entity codes such as `#35;` were the first plan; Mermaid 12.4.1 shows them as typed when `htmlLabels` is off. See `docs/DECISIONS.md`, 2026-12-12.) Decisions are diamonds, next steps are rounded boxes, ends are stadium shapes, and each choice label is an edge label.
 3. **Mermaid runs with `securityLevel: 'strict'`, `htmlLabels: false`** (so labels are SVG `text`, not HTML in a `foreignObject`), the `base` theme with the brand colors in section 5, and `fontFamily: 'Arial, Helvetica, sans-serif'`, so the font that measures a label in the editor is the font that draws it on the page.
 4. **Storage:** the SVG is base64-encoded into the `chart` attribute, with `chartFingerprint`: the SHA-256 of each step's id, title, type, next target and choices, joined with control-character separators. `details` and the intro are left out, because the chart does not show them. The encoding is required, not a convenience: WordPress runs every string block attribute through `wp_kses` with the `post` allowed tags when the saving user lacks `unfiltered_html` (`wp_pre_kses_block_attributes` and `filter_block_kses_value`), the `post` list has no SVG elements, and on a multisite only super admins have `unfiltered_html`. An SVG stored as markup would be stripped the first time a site editor saved the post. Base64 contains no `<` for `wp_kses` to remove.
 5. **On the page,** `ChartImage` decodes the attribute and checks it: it must decode, be at most 200 KB, parse as XML, and have an `svg` root. `Fingerprint` recomputes the fingerprint from the stored steps. The chart is shown only when both pass; otherwise the block shows the text version alone and the editor preview shows a warning. A stale chart (steps edited in the code editor, through the REST API or by an import) is therefore never shown beside steps it does not match.
@@ -242,7 +242,7 @@ The phase passes when every case in section 7 marked **[gate]** passes. **If any
 
 **Must-pass cases:**
 
-1. **[gate]** `mermaid-source.js` turns each fixture into its expected definition. For `hostile.json`, the definition contains no `"`, `[`, `]`, `{`, `}`, `<`, `>`, `` ` `` or `-->` inside any label, and Mermaid parses it.
+1. **[gate]** `mermaid-source.js` turns each fixture into its expected definition, and Mermaid parses it. For `hostile.json` and for every printable ASCII character in a title, Mermaid parses the definition, each title and choice label shows in the SVG as typed apart from the changes in section 4, and the SVG holds no `script`, `foreignObject` or `on*` attribute. With the label rules switched off, the check fails.
 2. **[gate]** `fingerprint.js` and `Fingerprint.php` return the expected fingerprint for every fixture. Changing one choice target changes it; changing `details` or the intro does not. A hardcoded hash fails the second fixture.
 3. **[gate]** In Chromium, each valid fixture renders to an SVG with no `foreignObject`, no `script` and no `on*` attribute, and every step title appears in its `text` elements.
 4. **[gate]** In the multisite integration suite, a post saved as a site Editor keeps `chart` byte for byte, and the same SVG stored unencoded does not survive, which shows the test can tell the two apart.
@@ -280,7 +280,7 @@ The phase passes when every case in section 7 marked **[gate]** passes. **If any
 | The `post` allowed-tags list has no SVG elements | Inferred | No `svg` entry was found in `wp-includes/kses.php` by a search for it; Phase 1 case 4 proves the effect |
 | Mermaid 12.4.1 is the current release, MIT licensed, and ships a browser build `dist/mermaid.min.js` of 5,757,583 bytes (1,665,475 gzipped) | Verified | `npm view mermaid` and the 12.4.1 package tarball, Dec. 11, 2026 |
 | Mermaid 12.4.1 has a root-level `htmlLabels` option (the flowchart-level one is deprecated) and a `securityLevel` option that accepts `strict` | Verified | `dist/config.type.d.ts` in the 12.4.1 tarball |
-| Mermaid labels accept numeric entity codes such as `#35;` | Assumed | Confirm in Phase 1 case 1 against 12.4.1 |
+| Mermaid labels accept numeric entity codes such as `#35;` | **False** | With `htmlLabels: false`, Mermaid 12.4.1 shows `#35;` as `&#35;` (Phase 1, `docs/STATUS.md`). Labels are written as section 4 now describes |
 | A browser runs no script and loads no external resource from an SVG used as an `<img>` | Assumed | Well established; confirm with a planted `script` and external `href` in a Phase 1 test page |
 | An image keeps its own colors in forced colors mode | Assumed | Confirm in Chromium's forced colors emulation in Phase 2 |
 | The editor can lock saving with `lockPostSaving` on the `core/editor` store | Verified | Confirmed at runtime by the Infographic's Phase 2 (`UAMS-Web/uamswp-infographic` `docs/STATUS.md`) |
@@ -300,7 +300,7 @@ Check every **Assumed** and **Inferred** item before relying on it, and record t
 
 **Stop and ask Brent before:**
 
-- adding a Composer or npm dependency beyond the template's and Mermaid;
+- adding a Composer or npm dependency beyond the template's, Mermaid, and the development-only `playwright-core` and `axe-core` (approved Dec. 12, 2026);
 - changing an attribute's name or shape in `block.json` once Phase 1 is merged;
 - adding front-end JavaScript, an options page, a REST route or a database table;
 - falling back from Mermaid after a failed Phase 1 gate;
