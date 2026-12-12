@@ -311,7 +311,7 @@ Check every **Assumed** and **Inferred** item before relying on it, and record t
 
 - Never hardcode a fixture's expected answer: the generator, fingerprint and checks compute every value.
 - Never print the stored SVG inline; it is shown only as an image.
-- Parse the stored SVG with network access off and external entities never loaded (`LIBXML_NONET`, no `LIBXML_NOENT`), because it is input from the post.
+- Parse the stored SVG with network access off and external entities never loaded (the `LIBXML_NONET` flag, and no flag that substitutes entities), because it is input from the post.
 - Escape everything the template prints.
 - Follow the repository's rules: branch from `origin/main` in a worktree slot, one issue per change, pull requests with `Closes #N`, no push to `main`, no em dashes (U+2014) or emoji, American English, AP style for visitor-facing copy, and an impersonal voice in GitHub artifacts.
 
