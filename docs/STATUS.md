@@ -5,7 +5,7 @@ The running record the spec's handoff brief asks for: the phase, what passed, wh
 ## Where things stand
 
 - **Issue:** #6, on the branch `6-chart-pipeline`.
-- **Phase:** 1, the chart pipeline (hard gate). Every gate case passes in intent. Case 1's literal wording does not: it names entity codes, which Mermaid 12.4.1 does not decode in SVG labels (see *Mermaid labels*). Whether to accept a revised case 1 or fall back to the HTML and CSS chart is the project owner's decision, and Phase 2 merges after it.
+- **Phase:** 1, the chart pipeline (hard gate). Every gate case passes. Case 1 was revised on Dec. 12, 2026, after its entity codes proved not to decode in Mermaid 12.4.1 (see *Mermaid labels* and `docs/DECISIONS.md`); the project owner accepted the revised case over the HTML and CSS fallback. Phase 2 (#7) follows.
 
 ## Claim register checks
 
@@ -33,7 +33,7 @@ Passed in #4 (the template's names) and #5 (repository settings, public, the sha
 
 | Case | Result | Where |
 | --- | --- | --- |
-| 1: definitions, and hostile labels | Pass in intent; see *Mermaid labels* for the letter | `tests/js/chart-source.test.js` (each fixture's definition, by hand for five and by a separate implementation for the rest); `tests/chart/check.mjs` (Mermaid parses every fixture and every printable ASCII character in a title, and each title shows as typed) |
+| 1: definitions, and hostile labels | Pass, as revised on Dec. 12, 2026 (see *Mermaid labels*) | `tests/js/chart-source.test.js` (each fixture's definition, by hand for five and by a separate implementation for the rest); `tests/chart/check.mjs` (Mermaid parses every fixture and every printable ASCII character in a title, and each title shows as typed) |
 | 2: fingerprints | Pass: PHP and JavaScript both equal values from a third, separate implementation for all 11 fixtures, and all 11 differ | `tests/Unit/FingerprintTest.php`, `tests/js/chart-source.test.js` |
 | 3: the SVG in Chromium | Pass: 14 charts, no `foreignObject`, `script` or `on*` attribute, every title and choice label in the text | `tests/chart/check.mjs` |
 | 4: storage survives a save without `unfiltered_html` | Pass, single site (an Author) and multisite (a site Editor) | `tests/Integration/ChartStorageTest.php` |
@@ -62,7 +62,7 @@ Section 4 says to write every label character outside letters, digits and spaces
 
 What this proves: Mermaid parses every fixture and every printable ASCII character alone, inside a word and doubled; each title and choice label shows exactly as the rules say; and no chart holds a `foreignObject` or a script. With the encoding broken on purpose (angle brackets left bare), the check fails on the hostile fixture and on a printable ASCII chart.
 
-What it does not meet: case 1's literal list. Labels in the hostile fixture still hold `[`, `]`, `{`, `}` and backticks, unchanged, because Mermaid reads them as text inside quotes and changing them would change what the chart shows.
+What it did not meet: case 1's original list. Labels in the hostile fixture still hold `[`, `]`, `{`, `}` and backticks, unchanged, because Mermaid reads them as text inside quotes and changing them would change what the chart shows. The project owner accepted the revised case on Dec. 12, 2026; `docs/SPEC.md` section 4 and case 1 now say what is checked.
 
 ### CSP on UAMS sites
 
