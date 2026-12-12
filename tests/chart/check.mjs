@@ -214,7 +214,14 @@ try {
 
 				// The same SVG as the page will show it: a data-URI image.
 				const img = new Image();
-				img.src = 'data:image/svg+xml;base64,' + btoa( String.fromCharCode( ...new TextEncoder().encode( svg ) ) );
+				// Byte by byte in slices: spreading a whole chart into one call
+				// passes more arguments than a call accepts near the size cap.
+				const bytes = new TextEncoder().encode( svg );
+				let binary = '';
+				for ( let i = 0; i < bytes.length; i += 8192 ) {
+					binary += String.fromCharCode( ...bytes.subarray( i, i + 8192 ) );
+				}
+				img.src = 'data:image/svg+xml;base64,' + btoa( binary );
 				try {
 					await img.decode();
 					out.image = [ img.naturalWidth, img.naturalHeight ];
