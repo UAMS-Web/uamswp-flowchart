@@ -38,6 +38,9 @@
         ".cursor/**",
         "node_modules/**",
         "vendor/**",
+        // Mermaid's committed browser build, and charts it drew: minified code and path data.
+        "assets/vendor/**",
+        "tests/Fixtures/*.svg",
         "public/build/**",
         "public/vendor/**",
         "build/**",
