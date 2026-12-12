@@ -381,15 +381,16 @@ it('names the step in every problem the Checker finds in invalid.json', function
     ]);
 });
 
+// Each Warning is built when its test runs, for the same reason as the problems above.
 it('turns each warning into the sentence editors read', function (Warning $warning, string $expected): void {
     expect(Renderer::warning($warning))->toBe($expected);
 })->with([
-    [new Warning(Warning::STEP_INVALID, [3]), 'Entry 3 in the steps is not a step and is not shown.'],
-    [new Warning(Warning::CHOICE_INVALID, [1, 'Pick', 2]), 'In step 1, "Pick", entry 2 in the choices is not a choice and is not shown.'],
-    [new Warning(Warning::TOO_MANY_STEPS, [21, 'Step number 21', 20]), 'Step 21, "Step number 21", is not shown: a flowchart shows at most 20 steps.'],
-    [new Warning(Warning::TOO_MANY_CHOICES, [2, 'Which campus?', 5, 'Fort Smith', 4]), 'In step 2, "Which campus?", choice 5, "Fort Smith", is not shown: a decision shows at most 4 choices.'],
-    [new Warning(Warning::TITLE_TOO_LONG, [1, 80]), 'The title of step 1 is cut to 80 characters.'],
-    [new Warning(Warning::DETAILS_TOO_LONG, [1, 'Start', 300]), 'The details of step 1, "Start", are cut to 300 characters.'],
-    [new Warning(Warning::LABEL_TOO_LONG, [1, 'Start', 2, 40]), 'In step 1, "Start", the label of choice 2 is cut to 40 characters.'],
-    [new Warning('something_else'), 'something_else'],
+    [fn (): Warning => new Warning(Warning::STEP_INVALID, [3]), 'Entry 3 in the steps is not a step and is not shown.'],
+    [fn (): Warning => new Warning(Warning::CHOICE_INVALID, [1, 'Pick', 2]), 'In step 1, "Pick", entry 2 in the choices is not a choice and is not shown.'],
+    [fn (): Warning => new Warning(Warning::TOO_MANY_STEPS, [21, 'Step number 21', 20]), 'Step 21, "Step number 21", is not shown: a flowchart shows at most 20 steps.'],
+    [fn (): Warning => new Warning(Warning::TOO_MANY_CHOICES, [2, 'Which campus?', 5, 'Fort Smith', 4]), 'In step 2, "Which campus?", choice 5, "Fort Smith", is not shown: a decision shows at most 4 choices.'],
+    [fn (): Warning => new Warning(Warning::TITLE_TOO_LONG, [1, 80]), 'The title of step 1 is cut to 80 characters.'],
+    [fn (): Warning => new Warning(Warning::DETAILS_TOO_LONG, [1, 'Start', 300]), 'The details of step 1, "Start", are cut to 300 characters.'],
+    [fn (): Warning => new Warning(Warning::LABEL_TOO_LONG, [1, 'Start', 2, 40]), 'In step 1, "Start", the label of choice 2 is cut to 40 characters.'],
+    [fn (): Warning => new Warning('something_else'), 'something_else'],
 ]);
