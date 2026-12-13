@@ -193,3 +193,16 @@ Entries run oldest first, so a new entry is appended to the end of the file. Eve
 
 **Companion.** https://github.com/UAMS-Web/uamswp-flowchart/issues/6 and https://github.com/UAMS-Web/uamswp-flowchart/pull/13
 
+## 2026-12-13 Org charts are a second block in this plugin, and their chart image stays decorative (#20)
+
+**Decision.**
+
+- **An org chart is a second block, `uamswp/org-chart`, in this plugin.** It has its own data (a person or role, a title and one "reports to"), its own save checks (one top entry, no circular reporting, every "reports to" names an entry in the block), a nested bulleted list as its text version, and its own editor. It shares the chart pipeline with `uamswp/flowchart`: the Mermaid drawing at save, base64 storage, the decode and size checks on the page, the fingerprint and the editor bundle.
+- **The chart image keeps `alt=""`**, in both blocks. The text version beside it carries the same content, so the picture is decorative and a screen reader reads the list once.
+
+**Why.** The two blocks share the hard part, the pipeline proven in #6, and little else: a flowchart is long and loops, an org chart is wide and never loops, and their checks and text versions differ. One plugin ships the 5.8 MB editor bundle once. A mode switch inside the Flowchart block would make every field, help text and check conditional for department editors. Alt text that described the chart would read the same content to a screen reader twice.
+
+**Rejected.** A mode of `uamswp/flowchart` (every field and check conditional on the mode). A separate plugin (its own releases, and the pipeline copied or moved into a shared package). Meaningful alt text on the chart, as the knowledge base article "Organizing your Org Charts" asks for (the list beside it already says the same thing); the article is brought into line with the blocks in #23.
+
+**Companion.** https://github.com/UAMS-Web/uamswp-flowchart/issues/20; the build spec is #22
+
