@@ -16,7 +16,7 @@ One entry per symptom, as you meet it: the message or behavior, its cause, and t
 
 ## The Flowchart block cannot be saved yet
 
-WordPress shows a notice such as `The Flowchart block 'Getting a referral' cannot be saved yet. Step 3 has no title. Add one.`, and the **Save draft**, **Publish** or **Update** button does nothing.
+WordPress shows a notice such as `The Flowchart block 'Getting a referral' cannot be saved yet. Step 3 has no title. Add one.`, and the **Save draft**, **Publish** or **Update** button is disabled.
 
 **Cause:** a step check failed. The block keeps the page from saving a flowchart a reader cannot follow: a missing title, a choice with no label or target, a step nothing leads to, or no path that ends.
 

@@ -23,7 +23,7 @@ Use **Add a step**, **Add a choice**, and each step's move and remove buttons to
 
 ## Fix what the block lists
 
-While a check fails, the block lists the problems, each with a **Go to step** button, and the page cannot be saved; WordPress shows a notice naming the block and the first problem. Common ones:
+While a check fails, the block lists the problems, each with a **Go to step** button, and the page cannot be saved; WordPress shows a notice naming the block and the first problem. Common ones, shortened:
 
 - **Add a title.** The flowchart has no title.
 - **Step 3 has no title.** Every step needs one.
