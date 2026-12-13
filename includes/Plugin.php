@@ -15,6 +15,26 @@ final class Plugin
     /** The block's name, as block.json declares it. */
     public const BLOCK = 'uamswp/flowchart';
 
+    /** The editor script's handle, as WordPress derives it from block.json's `editorScript`. */
+    public const EDITOR_HANDLE = 'uamswp-flowchart-editor-script';
+
+    /**
+     * The plain scripts the editor script depends on, handle => file in blocks/flowchart.
+     *
+     * Each is pure and also loaded by the Node tests, so it is a file of its
+     * own rather than part of index.js. index.asset.php lists these handles.
+     *
+     * @return array<string, string>
+     */
+    public static function helper_scripts(): array
+    {
+        return [
+            'uamswp-flowchart-mermaid-source' => 'mermaid-source.js',
+            'uamswp-flowchart-fingerprint' => 'fingerprint.js',
+            'uamswp-flowchart-checks' => 'checks.js',
+        ];
+    }
+
     /**
      * Register every hook the plugin uses.
      */
@@ -22,6 +42,7 @@ final class Plugin
     {
         add_action('init', [self::class, 'load_textdomain']);
         add_action('init', [self::class, 'register_block']);
+        add_action('enqueue_block_editor_assets', [self::class, 'editor_data']);
     }
 
     /**
@@ -43,30 +64,128 @@ final class Plugin
      * Register the Flowchart block from its block.json.
      *
      * WordPress reads the name, the editor script and the text domain from
-     * block.json, and loads the editor script's translations from that text domain.
+     * block.json. The editor script's helper scripts are registered first,
+     * because WordPress checks an editor script's dependencies when it registers it.
      */
     public static function register_block(): void
     {
-        $dir = dirname(UAMSWP_FLOWCHART_FILE).'/blocks/flowchart';
-
-        register_block_type($dir, ['render_callback' => [self::class, 'render_block']]);
-        self::version_stylesheet($dir);
+        self::register_block_from(UAMSWP_FLOWCHART_FILE);
     }
 
     /**
-     * Version the block's stylesheet by its file's modification time.
+     * Register the block from the plugin whose main file is given.
+     *
+     * Separate from the hook, which WordPress calls with an empty string, so the
+     * tests can point it at a scratch copy whose files exist.
+     */
+    public static function register_block_from(string $plugin_file): void
+    {
+        $dir = dirname($plugin_file).'/blocks/flowchart';
+
+        foreach (self::helper_scripts() as $handle => $file) {
+            $path = $dir.'/'.$file;
+            wp_register_script(
+                $handle,
+                plugins_url('blocks/flowchart/'.$file, $plugin_file),
+                [],
+                self::file_version($path),
+                false
+            );
+        }
+
+        register_block_type($dir, ['render_callback' => [self::class, 'render_block']]);
+        self::version_stylesheets($dir);
+    }
+
+    /**
+     * A file's version for its URL: its modification time, so a changed file is
+     * not served stale, or the plugin's version when the file cannot be read.
+     */
+    public static function file_version(string $path): string
+    {
+        return is_readable($path) ? (string) filemtime($path) : UAMSWP_FLOWCHART_VERSION;
+    }
+
+    /**
+     * Version the block's stylesheets by their files' modification times.
      *
      * block.json gives a file stylesheet no version of its own, so WordPress would
      * version it by the WordPress release, and a changed stylesheet could be served stale.
      */
-    public static function version_stylesheet(string $dir): void
+    public static function version_stylesheets(string $dir): void
     {
-        $handle = 'uamswp-flowchart-style';
-        $path = $dir.'/style.css';
+        foreach (['style' => 'style.css', 'editor-style' => 'editor.css'] as $suffix => $file) {
+            $handle = 'uamswp-flowchart-'.$suffix;
+            $path = $dir.'/'.$file;
 
-        if (isset(wp_styles()->registered[$handle]) && is_readable($path)) {
-            wp_styles()->registered[$handle]->ver = (string) filemtime($path);
+            if (isset(wp_styles()->registered[$handle]) && is_readable($path)) {
+                wp_styles()->registered[$handle]->ver = (string) filemtime($path);
+            }
         }
+    }
+
+    /**
+     * Hand the editor script its choices, limits and Mermaid's address, so they are defined once, in PHP.
+     *
+     * Runs on every block editor screen. Mermaid itself is not loaded here: the
+     * editor script loads it from this address the first time a Flowchart
+     * block mounts (docs/SPEC.md, section 4).
+     */
+    public static function editor_data(): void
+    {
+        self::editor_data_for(UAMSWP_FLOWCHART_FILE);
+    }
+
+    /**
+     * Hand the editor script its settings for the plugin whose main file is given.
+     *
+     * Separate from the hook for the same reason as register_block_from().
+     */
+    public static function editor_data_for(string $plugin_file): void
+    {
+        $mermaid = dirname($plugin_file).'/assets/vendor/mermaid/mermaid.min.js';
+        $data = [
+            'backgrounds' => self::options(Module::backgrounds()),
+            'widths' => self::options(Module::widths()),
+            'limits' => [
+                'steps' => Sanitizer::MAX_STEPS,
+                'choices' => Sanitizer::MAX_CHOICES,
+                'title' => Sanitizer::MAX_TITLE,
+                'details' => Sanitizer::MAX_DETAILS,
+                'label' => Sanitizer::MAX_LABEL,
+                'chartBytes' => ChartImage::MAX_BYTES,
+            ],
+            'mermaidUrl' => add_query_arg(
+                'ver',
+                self::file_version($mermaid),
+                plugins_url('assets/vendor/mermaid/mermaid.min.js', $plugin_file)
+            ),
+        ];
+
+        wp_add_inline_script(
+            self::EDITOR_HANDLE,
+            'window.uamswpFlowchartEditor = '.wp_json_encode($data).';',
+            'before'
+        );
+
+        wp_set_script_translations(self::EDITOR_HANDLE, 'uamswp-flowchart', dirname($plugin_file).'/languages');
+    }
+
+    /**
+     * Choices as the editor's select controls take them.
+     *
+     * @param  array<string, string>  $choices  value => label
+     * @return list<array{value: string, label: string}>
+     */
+    private static function options(array $choices): array
+    {
+        $options = [];
+
+        foreach ($choices as $value => $label) {
+            $options[] = ['value' => $value, 'label' => $label];
+        }
+
+        return $options;
     }
 
     /**

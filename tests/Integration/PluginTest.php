@@ -23,6 +23,7 @@ final class PluginTest extends IntegrationTestCase
     {
         $this->assertNotFalse(has_action('init', [Plugin::class, 'load_textdomain']));
         $this->assertNotFalse(has_action('init', [Plugin::class, 'register_block']));
+        $this->assertNotFalse(has_action('enqueue_block_editor_assets', [Plugin::class, 'editor_data']));
     }
 
     public function test_the_block_is_registered_with_its_editor_script(): void
@@ -43,6 +44,41 @@ final class PluginTest extends IntegrationTestCase
         $this->assertNotNull($script);
         $this->assertContains('wp-blocks', $script->deps);
         $this->assertContains('wp-block-editor', $script->deps);
+
+        foreach (array_keys(Plugin::helper_scripts()) as $handle) {
+            $this->assertContains($handle, $script->deps);
+            $this->assertTrue(wp_script_is($handle, 'registered'), $handle.' is registered');
+        }
+
+        foreach (Plugin::helper_scripts() as $handle => $file) {
+            $this->assertSame((string) filemtime(dirname(__DIR__, 2).'/blocks/flowchart/'.$file), wp_scripts()->registered[$handle]->ver, $handle.' is versioned by its file');
+        }
+    }
+
+    public function test_the_editor_stylesheet_is_registered_and_versioned_by_its_file(): void
+    {
+        $style = wp_styles()->registered['uamswp-flowchart-editor-style'] ?? null;
+
+        $this->assertNotNull($style);
+        $this->assertSame((string) filemtime(dirname(__DIR__, 2).'/blocks/flowchart/editor.css'), $style->ver);
+    }
+
+    public function test_the_editor_script_gets_its_settings_before_it_runs(): void
+    {
+        Plugin::editor_data();
+
+        $before = wp_scripts()->get_data('uamswp-flowchart-editor-script', 'before');
+
+        $this->assertIsArray($before);
+        $line = (string) end($before);
+        $this->assertStringStartsWith('window.uamswpFlowchartEditor = ', $line);
+
+        $data = json_decode(substr($line, strlen('window.uamswpFlowchartEditor = '), -1), true);
+
+        $this->assertIsArray($data);
+        $this->assertSame(20, $data['limits']['steps']);
+        $this->assertStringEndsWith('/assets/vendor/mermaid/mermaid.min.js?ver='.filemtime(dirname(__DIR__, 2).'/assets/vendor/mermaid/mermaid.min.js'), $data['mermaidUrl']);
+        $this->assertSame(['bg-white', 'bg-gray', 'bg-auto'], array_column($data['backgrounds'], 'value'));
     }
 
     public function test_a_block_with_no_steps_renders_nothing_on_the_front_end(): void
