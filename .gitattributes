@@ -23,3 +23,5 @@
 /includes/** -export-ignore
 /languages -export-ignore
 /languages/** -export-ignore
+/templates -export-ignore
+/templates/** -export-ignore

@@ -1,0 +1,174 @@
+/*
+ * Flowchart block, front end and editor preview.
+ *
+ * UAMS brand: Base Gray #212121 for text, #5D5B5C for details and Cardinal
+ * #9D2235 for links. Fonts are inherited from the theme (Fira Sans on UAMS
+ * sites). Contrast on white and on the theme gray #FAF8F9: #212121 16.1:1 and
+ * 15.2:1, #5D5B5C 6.7:1 and 6.4:1, #9D2235 7.7:1 and 7.3:1.
+ *
+ * The list is the flowchart: it carries every step, choice and target. The
+ * chart is a picture of the same steps, shown only where it has room and its
+ * colors can be trusted (docs/SPEC.md, section 5).
+ *
+ * Every rule is scoped under `.uamswp-fc` so the theme's list and figure
+ * styles cannot reach in, and the block's cannot reach out.
+ */
+
+.uamswp-fc {
+	--uamswp-fc-cardinal: #9d2235;
+	--uamswp-fc-text: #212121;
+	--uamswp-fc-muted: #5d5b5c;
+	--uamswp-fc-rule: #c3c1c2;
+	--uamswp-fc-focus: #1a365c;
+
+	color: var(--uamswp-fc-text);
+}
+
+/*
+ * The block is a UAMS module: with the UAMS 2020 theme, its `uams-module`,
+ * `alignfull` and `bg-*` classes supply the padding, the spacing between
+ * adjacent modules and the background. These fallbacks have no specificity,
+ * so the theme's rules win wherever the theme is active.
+ */
+:where(.uamswp-fc.alignfull) {
+	padding: 2rem clamp(1rem, 4vw, 3rem);
+}
+
+:where(.uamswp-fc.bg-white) {
+	background-color: #fff;
+}
+
+:where(.uamswp-fc.bg-gray) {
+	background-color: #faf8f9;
+}
+
+.uamswp-fc *,
+.uamswp-fc *::before,
+.uamswp-fc *::after {
+	box-sizing: border-box;
+}
+
+/*
+ * The background runs full width; the content stops at the theme's wide or
+ * content size, 1020px and 630px on the UAMS 2020 theme. The inner box is the
+ * container the chart's width query reads, so the query follows the block,
+ * not the window.
+ */
+.uamswp-fc > .uamswp-fc__inner {
+	max-width: var(--wp--style--global--wide-size, 1020px);
+	margin-right: auto;
+	margin-left: auto;
+	container-type: inline-size;
+	container-name: uamswp-fc;
+}
+
+.uamswp-fc.uamswp-fc--content > .uamswp-fc__inner {
+	max-width: var(--wp--style--global--content-size, 630px);
+}
+
+.uamswp-fc :focus-visible {
+	outline: 3px solid var(--uamswp-fc-focus);
+	outline-offset: 2px;
+}
+
+.uamswp-fc a {
+	color: var(--uamswp-fc-cardinal);
+	text-decoration: underline;
+}
+
+/* Step text is typed by editors, and one long word must not push the page sideways. */
+.uamswp-fc__inner {
+	overflow-wrap: anywhere;
+}
+
+.uamswp-fc__title {
+	margin-top: 0;
+}
+
+.uamswp-fc__intro {
+	max-width: 70ch;
+}
+
+/*
+ * The chart. Its image keeps its own size up to the block's width and scales
+ * down with it. Below 600px of block width its labels are too small to read,
+ * so it is hidden and the list alone remains.
+ */
+.uamswp-fc__chart {
+	margin: 0 0 1.5rem;
+	text-align: center;
+}
+
+.uamswp-fc__chart img {
+	display: inline-block;
+	max-width: 100%;
+	height: auto;
+}
+
+@container uamswp-fc (max-width: 599.98px) {
+	.uamswp-fc__chart {
+		display: none;
+	}
+}
+
+/*
+ * An SVG shown as an image keeps its own colors in forced colors mode, so the
+ * chart would ignore the colors the reader chose. Hide it; the list follows them.
+ */
+@media (forced-colors: active) {
+	.uamswp-fc__chart {
+		display: none;
+	}
+}
+
+/* The steps. The number a reader hears is the number "go to step 4" uses. */
+.uamswp-fc__steps {
+	margin: 0;
+	padding-left: 2rem;
+	list-style: decimal;
+}
+
+.uamswp-fc__steps > li {
+	margin: 0 0 1rem;
+	padding-left: 0.25rem;
+}
+
+.uamswp-fc__steps > li::marker {
+	font-weight: 700;
+}
+
+.uamswp-fc__steps p {
+	margin: 0 0 0.25rem;
+}
+
+.uamswp-fc__step-title {
+	font-weight: 700;
+}
+
+.uamswp-fc__details {
+	color: var(--uamswp-fc-muted);
+}
+
+.uamswp-fc__choices {
+	margin: 0.25rem 0 0;
+	padding-left: 1.25rem;
+	list-style: disc;
+}
+
+.uamswp-fc__choices > li {
+	margin: 0 0 0.25rem;
+}
+
+/* Problems with the block, shown only in the editor preview. */
+.uamswp-fc__notes {
+	margin: 0 0 1.5rem;
+	padding: 0.75rem 1rem;
+	border-left: 4px solid var(--uamswp-fc-cardinal);
+	background-color: #fff;
+	color: var(--uamswp-fc-text);
+}
+
+.uamswp-fc__notes ul {
+	margin: 0.25rem 0 0;
+	padding-left: 1.25rem;
+}

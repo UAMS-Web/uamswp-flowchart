@@ -4,8 +4,9 @@ The running record the spec's handoff brief asks for: the phase, what passed, wh
 
 ## Where things stand
 
-- **Issue:** #6, on the branch `6-chart-pipeline`.
-- **Phase:** 1, the chart pipeline (hard gate). Every gate case passes. Case 1 was revised on Dec. 12, 2026, after its entity codes proved not to decode in Mermaid 12.4.1 (see *Mermaid labels* and `docs/DECISIONS.md`); the project owner accepted the revised case over the HTML and CSS fallback. Phase 2 (#7) follows.
+- **Issue:** #7, on the branch `7-step-model`.
+- **Phase:** 2, the step model, the checks and the text version. See *Phase 2*.
+- **Phase 1** (hard gate) passed and merged in #13. Every gate case passes. Case 1 was revised on Dec. 12, 2026, after its entity codes proved not to decode in Mermaid 12.4.1 (see *Mermaid labels* and `docs/DECISIONS.md`); the project owner accepted the revised case over the HTML and CSS fallback.
 
 ## Claim register checks
 
@@ -16,7 +17,7 @@ The spec's Assumed and Inferred claims (section 9), checked before the code that
 | Mermaid labels accept numeric entity codes such as `#35;` | **False** with `htmlLabels: false` | Rendered in Chrome with Mermaid 12.4.1: `#35;`, `#34;` and `#quot;` show as `&#35;`, `&#34;` and `&quot;`. Only `&amp;`, `&lt;`, `&gt;`, `#amp;` and `#lt;` decode. See *Mermaid labels*. |
 | A browser runs no script and loads no external resource from an SVG used as an `<img>` | Confirmed in Chrome | `tests/chart/check.mjs` serves a page whose data-URI image carries a `script`, a CSS `@import`, an external `image` and an `onload`: the server receives no request from it. The same SVG opened as a document makes 4 requests (the control). |
 | The `post` allowed-tags list has no SVG elements | Confirmed by effect | `tests/Integration/ChartStorageTest.php`: an SVG stored unencoded loses its markup on a save by a user without `unfiltered_html`, on a single site and a multisite. |
-| An image keeps its own colors in forced colors mode | Not yet checked | Phase 2 (#7), with the forced colors rule in `style.css`. |
+| An image keeps its own colors in forced colors mode | Not measured directly; the chart is hidden instead | `tests/a11y/check.mjs` emulates forced colors in Chrome (`emulateMedia`, with a `matchMedia` control that must read true) and requires the chart to be hidden, which the `forced-colors` rule in `style.css` does. With that rule removed the check fails. Whether the image would otherwise keep its colors was not measured, because the block never shows it there. |
 
 ## Tooling in this environment
 
@@ -73,3 +74,35 @@ Read Dec. 12, 2026 with `curl -I`: uamshealth.com, medicine.uams.edu and nursing
 - **The fingerprint is taken from the stored `steps` attribute as it is,** not from the sanitized model, so the editor and PHP compute it from the same input. Values that are not strings read as empty, and a steps or choices value that is not a list reads as none. The separators are the four ASCII information separators. Section 4 places it after the model; this placement means a chart drawn by the editor stays valid whatever the sanitizer later drops.
 - **Choice labels are edge labels written `s1 -- "label" --> s2`,** which keeps a `|` in a label from being read as syntax.
 - **The SVG fixture `tests/Fixtures/referral.svg`** is a chart Mermaid 12.4.1 drew for the referral fixture, used by the storage test and available to the renderer's tests.
+
+## Phase 2: the step model, the checks and the text version
+
+On the branch `7-step-model` (#7). Measured on that branch's tree, with the tooling above.
+
+| Case | Result | Where |
+| --- | --- | --- |
+| 5 and 6, the rendered page's half | Pass: a chart that is not base64, not XML, another root, over 200 KB, or stale beside its steps shows no `figure` and no `img`, and the list is unchanged | `tests/Unit/RendererTest.php`, `tests/Integration/RenderTest.php` |
+| 7: hostile text | Pass: every title, detail and label prints as text, and the block's markup holds only the expected elements and attributes | `tests/Unit/RendererTest.php` |
+| 8: the checks | Pass: each problem in `invalid.json` and `only-loop.json` once, naming its step, and none for the valid fixtures; `limits.json` keeps 20 steps and 4 choices with a warning per drop | `tests/Unit/CheckerTest.php`, `tests/Unit/SanitizerTest.php` |
+| 9: the rendered referral | Pass: a `<section>` labeled by its heading, an `<ol>`, choice links whose `href` matches an `li` id in the same block, and "Then go to step 2" on the step that rejoins | `tests/Unit/RendererTest.php`, `tests/Integration/RenderTest.php` |
+| 10 and 11: axe, reflow and forced colors | Pass: 12 fixtures on 3 backgrounds at 1280 and 320 px, 72 pages checked, no violation and no horizontal scroll; the planted low-contrast page reported 6 of 6; the chart shown at 1280 px, hidden at 320 px and under forced colors. The same with the UAMS 2020 theme's `app.css` loaded | `tests/a11y/render.php`, `tests/a11y/check.mjs` (`npm run test:a11y`, in the CI `chart` job) |
+
+The a11y check's control: with the container query and the `forced-colors` rule removed from `style.css`, it fails on all six chart cases.
+
+Counts on this branch: Unit 209 tests (370 assertions); Integration 13 tests on a single site (63 assertions) and on a multisite (65); JS 43; mutation 100 percent on `Sanitizer`, `Checker`, `Renderer`, `Module`, `Plugin`, `Model\Step` and `Model\Problem` with no untested or uncovered mutant.
+
+### Decisions taken in this phase
+
+- **Text is not tag-stripped.** The sanitizer trims, drops control characters and cuts to length; the template escapes every value at output. A title such as `<b>Yes</b>` shows as typed rather than losing characters.
+- **Any sanitizer warning hides the chart,** since a dropped step or choice means the stored chart no longer shows what the list shows.
+- **A `next` target that names no step is a problem** (`NEXT_NO_TARGET`), in addition to the five the spec lists, so a target left over from a removed step is reported.
+- **A choice with no label reads "Go to step N",** and a choice with no target reads "No step is chosen yet." These appear only while the checks block saving or after a save that bypassed them.
+- **A block with no steps prints nothing on the page,** and in the editor preview shows its problems.
+- **`templates/` is in the PHPCS file list,** so an unescaped echo there fails `phpcs`.
+- **A problem carries its step, title and choice as typed fields,** not a list of message arguments.
+
+### Not yet measured
+
+- Text clipping inside chart shapes with the fonts on macOS and Windows; measured on Linux only.
+- The manual checks the spec sets before release: NVDA or JAWS, VoiceOver, 200 and 400 percent zoom, and forced colors on a real display.
+
