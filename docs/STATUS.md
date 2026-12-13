@@ -4,10 +4,10 @@ The running record the spec's handoff brief asks for: the phase, what passed, wh
 
 ## Where things stand
 
-- **Issue:** #8, on the branch `8-editor`.
-- **Phase:** 3, the editor, its templates and its help. See *Phase 3*.
-- **Waiting on a person:** the department-editor session, #15.
-- **Next:** #9, the wiki and v0.1.0.
+- **Issue:** #9, on the branch `9-wiki`.
+- **Phase:** 4, the wiki and v0.1.0. See *Phase 4*.
+- **Waiting on a person:** the manual accessibility checks, #17; the department-editor session, #15; the v0.1.0 release, which the project owner cuts.
+- **Phase 3** merged in #16.
 - **Phase 2** passed and merged in #14.
 - **Phase 1** (hard gate) passed and merged in #13. Every gate case passes. Case 1 was revised on Dec. 12, 2026, after its entity codes proved not to decode in Mermaid 12.4.1 (see *Mermaid labels* and `docs/DECISIONS.md`); the project owner accepted the revised case over the HTML and CSS fallback.
 
@@ -153,3 +153,19 @@ Not held on this branch: it needs a department editor and the project owner, so 
 
 - The keyboard pass with a screen reader running, and on macOS and Windows.
 - The editor at 200 and 400 percent zoom.
+
+## Phase 4: the wiki and v0.1.0
+
+The wiki pages the spec lists are in `docs/wiki/`: [Using the block](wiki/Using-the-block.md), [Writing good steps](wiki/Writing-good-steps.md), [Accessibility](wiki/Accessibility.md) and [Cutting a release](wiki/Cutting-a-release.md), which replaced the template's page of that name. Troubleshooting gained an entry for each message the editor and the preview show, and for a page with no chart. Home, the sidebar and the footer list the new pages, and the footer reads `Written against v0.1.0.`
+
+`node .claude/skills/github-wiki/scripts/check-wiki-current.mjs --release v0.1.0` reports one finding, that no release carries v0.1.0 yet, which the tag clears. Every link between pages resolves to a file in the folder.
+
+`readme.txt` describes the block and its 0.1.0 changelog entry, and the README's status names what the release waits on.
+
+### The manual checks
+
+Not run on this branch. The definition of done asks for a real process from one department on a UAMS 2020 theme test page, at Wide and Content widths on all three backgrounds, with NVDA or VoiceOver and at 400% zoom. They need a person at a screen reader and a test site on that theme, so they moved to [#17](https://github.com/UAMS-Web/uamswp-flowchart/issues/17). Its results go here and in the Accessibility page's table, which lists each check as not yet run.
+
+### The release notes
+
+Drafted for the project owner on the #9 pull request, from `gen_release_notes.py` over the history to date. The owner regenerates them at the tag, so they include this branch, and cuts the release as [Cutting a release](wiki/Cutting-a-release.md) describes.

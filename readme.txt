@@ -14,7 +14,11 @@ A flowchart block: a process entered as steps and shown as numbered text and a c
 
 Adds the Flowchart block (`uamswp/flowchart`). An editor enters a title and an ordered list of steps, and never draws anything. The block shows the steps as a numbered list that screen readers, zoom and search engines read in full, and a chart drawn from the same steps beside it.
 
-This version registers the block only. The step editor and the rendered output follow in later versions.
+The editor needs no diagramming: steps are added, moved and removed with buttons, each step leads to the step below, ends the flowchart, or goes to a step chosen by number and title, and a decision step carries two to four choices. Three starter templates (Simple process, Yes or no decision, Referral path) give a place to begin. The block checks the steps before the page can be saved, and names each problem and the step it is in.
+
+The chart is drawn in the editor and saved with the page, so the page needs no JavaScript. It is hidden from screen readers, on narrow blocks and under forced colors, where the numbered list carries every step.
+
+The guides for editors, Using the block and Writing good steps, are in the plugin's GitHub wiki.
 
 == Installation ==
 
@@ -24,4 +28,4 @@ This version registers the block only. The step editor and the rendered output f
 == Changelog ==
 
 = 0.1.0 =
-* First version.
+* First release: the Flowchart block, its step editor with three starter templates and save checks, the numbered text version, and a chart drawn in the editor and stored with the page.

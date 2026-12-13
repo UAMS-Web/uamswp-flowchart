@@ -1,5 +1,10 @@
 One entry per symptom, as you meet it: the message or behavior, its cause, and the fix.
 
+- [The Flowchart block cannot be saved yet](#the-flowchart-block-cannot-be-saved-yet)
+- [A page shows the numbered list but no chart](#a-page-shows-the-numbered-list-but-no-chart)
+- [The chart could not be drawn](#the-chart-could-not-be-drawn)
+- [The chart is too large to save](#the-chart-is-too-large-to-save)
+- [Check this block: in the editor's preview](#check-this-block-in-the-editors-preview)
 - [Refusing to run: the Integration suite's own Composer setup is not installed](#refusing-to-run-the-integration-suites-own-composer-setup-is-not-installed)
 - [Refusing to run: no WordPress at the path](#refusing-to-run-no-wordpress-at-the-path)
 - [Refusing to run: WP_TESTS_DB_NAME is the database the install uses](#refusing-to-run-wp_tests_db_name-is-the-database-the-install-uses)
@@ -8,6 +13,50 @@ One entry per symptom, as you meet it: the message or behavior, its cause, and t
 - [The plugin requires PHP 8.2 or newer and has not loaded](#the-plugin-requires-php-82-or-newer-and-has-not-loaded)
 - [No Version header in uamswp-flowchart.php](#no-version-header-in-uamswp-flowchartphp)
 - [Fixed](#fixed)
+
+## The Flowchart block cannot be saved yet
+
+WordPress shows a notice such as `The Flowchart block 'Getting a referral' cannot be saved yet. Step 3 has no title. Add one.`, and the **Save draft**, **Publish** or **Update** button does nothing.
+
+**Cause:** a step check failed. The block keeps the page from saving a flowchart a reader cannot follow: a missing title, a choice with no label or target, a step nothing leads to, or no path that ends.
+
+**Fix:** the block lists every problem, each with a **Go to step** button. Fix each one; saving unlocks when the list is empty. [Writing good steps](Writing-good-steps.md) covers why each rule is there.
+
+## A page shows the numbered list but no chart
+
+The page shows the flowchart's title and numbered steps, and no chart above them.
+
+**Cause:** one of these:
+
+- The chart is saved by the editor, so a flowchart that has not been saved since the editor was installed (a page made by hand or by a script, or from an earlier version of the plugin) has none.
+- The chart could not be drawn, or was too large to save, when the page was last saved.
+- The block is narrower than 600 pixels, or the reader uses Windows high contrast (forced colors). The chart is hidden by design, and the list carries every step.
+
+**Fix:** open the page in the block editor, wait for the **Chart** panel to say the chart is drawn, and save. A chart hidden by width or forced colors needs no fix.
+
+## The chart could not be drawn
+
+The **Chart** panel says `The chart could not be drawn.`
+
+**Cause:** the editor could not load or run its chart library, which it loads the first time a Flowchart block is opened.
+
+**Fix:** the page can still be saved; it shows the numbered list without a chart. Change a step to try again, or reload the editor. If it keeps happening on one site, check the browser console for a blocked script and [report it](https://github.com/UAMS-Web/uamswp-flowchart/issues).
+
+## The chart is too large to save
+
+The **Chart** panel says `The chart is too large to save.`
+
+**Cause:** the drawn chart is over 204,800 bytes, the most the block stores in the page.
+
+**Fix:** shorten some step titles, or split the process into two flowcharts. The page still saves, and shows the numbered list without a chart.
+
+## Check this block: in the editor's preview
+
+A box headed **Check this block:** appears above a flowchart in the block editor's preview.
+
+**Cause:** the saved flowchart has a problem or a warning (a step cut to its length limit, a step past the 20-step limit not shown, or an entry that is not a step). The box is shown only in the editor's preview, to people who can edit posts; the published page never shows it.
+
+**Fix:** open the page in the block editor, fix what the box lists, and save.
 
 ## Refusing to run: the Integration suite's own Composer setup is not installed
 
