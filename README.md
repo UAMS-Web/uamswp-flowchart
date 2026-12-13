@@ -2,9 +2,9 @@
 
 A WordPress block plugin for UAMS sites. The **Flowchart** block (`uamswp/flowchart`) shows a process (a referral path, an eligibility check, intake steps) without asking the editor to draw anything: the editor enters a title and an ordered list of steps, and the block shows them as a numbered text version and a chart drawn from the same steps.
 
-**Status:** the plugin is being built. The block, its editor, the text version and the chart work; the wiki and the manual accessibility checks before v0.1.0 follow, in the order [`docs/SPEC.md`](docs/SPEC.md) sets out. The build spec is the reference for what v1 does, and the decision log is [`docs/DECISIONS.md`](docs/DECISIONS.md).
+**Status:** v0.1.0 is prepared. The block, its editor, the text version and the chart work, and the wiki documents them. The release waits on two checks that need a person: the manual accessibility checks ([#17](https://github.com/UAMS-Web/uamswp-flowchart/issues/17)) and a session with a department editor ([#15](https://github.com/UAMS-Web/uamswp-flowchart/issues/15)). The build spec, [`docs/SPEC.md`](docs/SPEC.md), is the reference for what v1 does, and the decision log is [`docs/DECISIONS.md`](docs/DECISIONS.md).
 
-Task guides, reference and troubleshooting are in the repository's wiki, published from [`docs/wiki/`](docs/wiki/Home.md).
+Guides for editors ([Using the block](docs/wiki/Using-the-block.md), [Writing good steps](docs/wiki/Writing-good-steps.md), [Accessibility](docs/wiki/Accessibility.md)), the release steps, the reference and troubleshooting are in the repository's wiki, published from [`docs/wiki/`](docs/wiki/Home.md).
 
 ## Requirements
 
