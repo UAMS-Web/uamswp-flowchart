@@ -1,0 +1,581 @@
+{
+    "fixtures": {
+        "decision": {
+            "warnings": 0,
+            "problems": []
+        },
+        "hostile": {
+            "warnings": 0,
+            "problems": []
+        },
+        "invalid": {
+            "warnings": 0,
+            "problems": [
+                {
+                    "code": "choice_no_target",
+                    "step": 2,
+                    "title": "Choose a path",
+                    "choice": 2
+                },
+                {
+                    "code": "too_few_choices",
+                    "step": 3,
+                    "title": "One choice only",
+                    "choice": 0
+                },
+                {
+                    "code": "step_no_title",
+                    "step": 4,
+                    "title": "",
+                    "choice": 0
+                },
+                {
+                    "code": "unreachable",
+                    "step": 5,
+                    "title": "Nobody points here",
+                    "choice": 0
+                }
+            ]
+        },
+        "limits": {
+            "warnings": 3,
+            "problems": []
+        },
+        "long-text": {
+            "warnings": 0,
+            "problems": []
+        },
+        "loop": {
+            "warnings": 0,
+            "problems": []
+        },
+        "low-contrast": {
+            "warnings": 0,
+            "problems": []
+        },
+        "only-loop": {
+            "warnings": 0,
+            "problems": [
+                {
+                    "code": "no_end",
+                    "step": 0,
+                    "title": "",
+                    "choice": 0
+                }
+            ]
+        },
+        "referral": {
+            "warnings": 0,
+            "problems": []
+        },
+        "simple": {
+            "warnings": 0,
+            "problems": []
+        },
+        "stale": {
+            "warnings": 0,
+            "problems": []
+        }
+    },
+    "cases": {
+        "empty": {
+            "attributes": {},
+            "warnings": 0,
+            "problems": [
+                {
+                    "code": "no_title",
+                    "step": 0,
+                    "title": "",
+                    "choice": 0
+                },
+                {
+                    "code": "no_steps",
+                    "step": 0,
+                    "title": "",
+                    "choice": 0
+                }
+            ]
+        },
+        "empty-object-step": {
+            "attributes": {
+                "title": "Obj",
+                "steps": [
+                    {},
+                    {
+                        "id": "a",
+                        "title": "One",
+                        "details": "",
+                        "type": "next",
+                        "next": "",
+                        "choices": []
+                    }
+                ]
+            },
+            "warnings": 1,
+            "problems": []
+        },
+        "duplicate-ids": {
+            "attributes": {
+                "title": "Dupes",
+                "steps": [
+                    {
+                        "id": "a",
+                        "title": "One",
+                        "details": "",
+                        "type": "next",
+                        "next": "b",
+                        "choices": []
+                    },
+                    {
+                        "id": "b",
+                        "title": "Two",
+                        "details": "",
+                        "type": "next",
+                        "next": "end",
+                        "choices": []
+                    },
+                    {
+                        "id": "b",
+                        "title": "Three",
+                        "details": "",
+                        "type": "next",
+                        "next": "",
+                        "choices": []
+                    }
+                ]
+            },
+            "warnings": 0,
+            "problems": [
+                {
+                    "code": "unreachable",
+                    "step": 3,
+                    "title": "Three",
+                    "choice": 0
+                }
+            ]
+        },
+        "next-to-self": {
+            "attributes": {
+                "title": "Self",
+                "steps": [
+                    {
+                        "id": "a",
+                        "title": "One",
+                        "details": "",
+                        "type": "next",
+                        "next": "a",
+                        "choices": []
+                    },
+                    {
+                        "id": "b",
+                        "title": "Two",
+                        "details": "",
+                        "type": "next",
+                        "next": "",
+                        "choices": []
+                    }
+                ]
+            },
+            "warnings": 0,
+            "problems": [
+                {
+                    "code": "unreachable",
+                    "step": 2,
+                    "title": "Two",
+                    "choice": 0
+                },
+                {
+                    "code": "no_end",
+                    "step": 0,
+                    "title": "",
+                    "choice": 0
+                }
+            ]
+        },
+        "next-names-no-step": {
+            "attributes": {
+                "title": "Gone",
+                "steps": [
+                    {
+                        "id": "a",
+                        "title": "One",
+                        "details": "",
+                        "type": "next",
+                        "next": "zzz",
+                        "choices": []
+                    },
+                    {
+                        "id": "b",
+                        "title": "Two",
+                        "details": "",
+                        "type": "next",
+                        "next": "",
+                        "choices": []
+                    }
+                ]
+            },
+            "warnings": 0,
+            "problems": [
+                {
+                    "code": "next_no_target",
+                    "step": 1,
+                    "title": "One",
+                    "choice": 0
+                },
+                {
+                    "code": "unreachable",
+                    "step": 2,
+                    "title": "Two",
+                    "choice": 0
+                },
+                {
+                    "code": "no_end",
+                    "step": 0,
+                    "title": "",
+                    "choice": 0
+                }
+            ]
+        },
+        "choice-to-end": {
+            "attributes": {
+                "title": "End",
+                "steps": [
+                    {
+                        "id": "a",
+                        "title": "Ask",
+                        "details": "",
+                        "type": "decision",
+                        "next": "",
+                        "choices": [
+                            {
+                                "label": "Yes",
+                                "target": "end"
+                            },
+                            {
+                                "label": "No",
+                                "target": "b"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "b",
+                        "title": "Two",
+                        "details": "",
+                        "type": "next",
+                        "next": "",
+                        "choices": []
+                    }
+                ]
+            },
+            "warnings": 0,
+            "problems": [
+                {
+                    "code": "choice_no_target",
+                    "step": 1,
+                    "title": "Ask",
+                    "choice": 1
+                }
+            ]
+        },
+        "decision-no-choices": {
+            "attributes": {
+                "title": "None",
+                "steps": [
+                    {
+                        "id": "a",
+                        "title": "Ask",
+                        "details": "",
+                        "type": "decision",
+                        "next": "",
+                        "choices": []
+                    }
+                ]
+            },
+            "warnings": 0,
+            "problems": [
+                {
+                    "code": "too_few_choices",
+                    "step": 1,
+                    "title": "Ask",
+                    "choice": 0
+                },
+                {
+                    "code": "no_end",
+                    "step": 0,
+                    "title": "",
+                    "choice": 0
+                }
+            ]
+        },
+        "unicode-space-titles": {
+            "attributes": {
+                "title": "  ",
+                "steps": [
+                    {
+                        "id": "a",
+                        "title": " \t",
+                        "details": "",
+                        "type": "next",
+                        "next": "",
+                        "choices": []
+                    },
+                    {
+                        "id": "b",
+                        "title": "﻿",
+                        "details": "",
+                        "type": "next",
+                        "next": "",
+                        "choices": []
+                    },
+                    {
+                        "id": "c",
+                        "title": "  Spaced   out  ",
+                        "details": "",
+                        "type": "next",
+                        "next": "",
+                        "choices": []
+                    }
+                ]
+            },
+            "warnings": 0,
+            "problems": [
+                {
+                    "code": "no_title",
+                    "step": 0,
+                    "title": "",
+                    "choice": 0
+                },
+                {
+                    "code": "step_no_title",
+                    "step": 1,
+                    "title": "",
+                    "choice": 0
+                }
+            ]
+        },
+        "entries-not-objects": {
+            "attributes": {
+                "title": "Odd",
+                "steps": [
+                    [],
+                    "text",
+                    5,
+                    {
+                        "id": "a",
+                        "title": "Real",
+                        "details": "",
+                        "type": "decision",
+                        "next": "",
+                        "choices": [
+                            [],
+                            {
+                                "label": "Yes",
+                                "target": "b"
+                            },
+                            "x",
+                            {
+                                "label": "No",
+                                "target": "b"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "b",
+                        "title": "Last",
+                        "details": "",
+                        "type": "next",
+                        "next": "",
+                        "choices": []
+                    }
+                ]
+            },
+            "warnings": 5,
+            "problems": []
+        },
+        "choices-as-object": {
+            "attributes": {
+                "title": "Keyed",
+                "steps": [
+                    {
+                        "id": "a",
+                        "title": "Ask",
+                        "details": "",
+                        "type": "decision",
+                        "next": "",
+                        "choices": {
+                            "x": {
+                                "label": "Yes",
+                                "target": "b"
+                            },
+                            "y": {
+                                "label": "No",
+                                "target": "b"
+                            }
+                        }
+                    },
+                    {
+                        "id": "b",
+                        "title": "Last",
+                        "details": "",
+                        "type": "next",
+                        "next": "",
+                        "choices": []
+                    }
+                ]
+            },
+            "warnings": 0,
+            "problems": []
+        },
+        "over-long-text": {
+            "attributes": {
+                "title": "Long",
+                "steps": [
+                    {
+                        "id": "a",
+                        "title": "ééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé",
+                        "details": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+                        "type": "next",
+                        "next": "",
+                        "choices": []
+                    },
+                    {
+                        "id": "b",
+                        "title": "Ask",
+                        "details": "",
+                        "type": "decision",
+                        "next": "",
+                        "choices": [
+                            {
+                                "label": "nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn",
+                                "target": "a"
+                            },
+                            {
+                                "label": "Done",
+                                "target": "c"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "c",
+                        "title": "End",
+                        "details": "",
+                        "type": "next",
+                        "next": "",
+                        "choices": []
+                    }
+                ]
+            },
+            "warnings": 3,
+            "problems": []
+        },
+        "not-a-list-type": {
+            "attributes": {
+                "title": "Type",
+                "steps": [
+                    {
+                        "id": "a",
+                        "title": "One",
+                        "details": "",
+                        "type": "DECISION",
+                        "next": "",
+                        "choices": []
+                    },
+                    {
+                        "id": "b",
+                        "title": "Two",
+                        "details": "",
+                        "type": "next",
+                        "next": "",
+                        "choices": []
+                    }
+                ]
+            },
+            "warnings": 0,
+            "problems": []
+        },
+        "non-string-fields": {
+            "attributes": {
+                "title": 5,
+                "steps": [
+                    {
+                        "id": 1,
+                        "title": [
+                            "x"
+                        ],
+                        "type": "next",
+                        "next": null
+                    },
+                    {
+                        "id": "b",
+                        "title": "Two",
+                        "details": "",
+                        "type": "next",
+                        "next": "",
+                        "choices": []
+                    }
+                ]
+            },
+            "warnings": 0,
+            "problems": [
+                {
+                    "code": "no_title",
+                    "step": 0,
+                    "title": "",
+                    "choice": 0
+                },
+                {
+                    "code": "step_no_title",
+                    "step": 1,
+                    "title": "",
+                    "choice": 0
+                }
+            ]
+        },
+        "five-choices": {
+            "attributes": {
+                "title": "Five",
+                "steps": [
+                    {
+                        "id": "a",
+                        "title": "Ask",
+                        "details": "",
+                        "type": "decision",
+                        "next": "",
+                        "choices": [
+                            {
+                                "label": "1",
+                                "target": "b"
+                            },
+                            {
+                                "label": "2",
+                                "target": "b"
+                            },
+                            {
+                                "label": "3",
+                                "target": "b"
+                            },
+                            {
+                                "label": "4",
+                                "target": "b"
+                            },
+                            {
+                                "label": "5",
+                                "target": "b"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "b",
+                        "title": "Last",
+                        "details": "",
+                        "type": "next",
+                        "next": "",
+                        "choices": []
+                    }
+                ]
+            },
+            "warnings": 1,
+            "problems": []
+        }
+    }
+}

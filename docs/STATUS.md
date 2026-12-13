@@ -4,8 +4,11 @@ The running record the spec's handoff brief asks for: the phase, what passed, wh
 
 ## Where things stand
 
-- **Issue:** #7, on the branch `7-step-model`.
-- **Phase:** 2, the step model, the checks and the text version. See *Phase 2*.
+- **Issue:** #8, on the branch `8-editor`.
+- **Phase:** 3, the editor, its templates and its help. See *Phase 3*.
+- **Waiting on a person:** the department-editor session, #15.
+- **Next:** #9, the wiki and v0.1.0.
+- **Phase 2** passed and merged in #14.
 - **Phase 1** (hard gate) passed and merged in #13. Every gate case passes. Case 1 was revised on Dec. 12, 2026, after its entity codes proved not to decode in Mermaid 12.4.1 (see *Mermaid labels* and `docs/DECISIONS.md`); the project owner accepted the revised case over the HTML and CSS fallback.
 
 ## Claim register checks
@@ -106,3 +109,47 @@ Counts on this branch: Unit 209 tests (370 assertions); Integration 13 tests on 
 - Text clipping inside chart shapes with the fonts on macOS and Windows; measured on Linux only.
 - The manual checks the spec sets before release: NVDA or JAWS, VoiceOver, 200 and 400 percent zoom, and forced colors on a real display.
 
+## Phase 3: the editor, the templates and the help
+
+On the branch `8-editor` (#8). Measured on that branch's tree, with the tooling above, against a disposable WordPress `7.2.1-alpha-65971` site (SQLite) served by PHP's built-in server, in Chrome for Testing 158 on Linux.
+
+| Case | Result | Where |
+| --- | --- | --- |
+| 12: the save lock | Pass: `invalid.json` locks saving with a notice naming the block, the first problem and how many more; the four problems listed in the block are word for word the four the server's preview lists; fixing them one at a time keeps the lock until the last fix, which unlocks it. With Mermaid's file blocked, the editor says the chart could not be drawn, saving stays unlocked, and the post saves with its steps and no chart | `tests/a11y/editor.mjs` (`npm run a11y:editor`), passes 2 and 3 |
+| 13: the keyboard-only pass | Pass: see *The keyboard pass* | `tests/a11y/editor.mjs`, pass 1 |
+
+The checks in the editor are `blocks/flowchart/checks.js`, a JavaScript copy of `Sanitizer` and `Checker`. `tests/Fixtures/checks/expected.json`, written from the PHP classes, holds what PHP finds for every fixture and for 14 edge cases (an empty block, duplicate ids, a step that leads to itself, Unicode spaces, entries that are not objects, over-long text, five choices and more). `tests/js/checks.test.js` and `tests/Unit/ChecksParityTest.php` hold each side to it. With one problem code in `checks.js` changed on purpose, 6 of the 31 JavaScript tests fail.
+
+### The keyboard pass
+
+Run on Dec. 12, 2026, twice in a row, 42 checks each, no failure. With no mouse event, in 134 key presses, it:
+
+1. signs in, opens a new page, types the title and inserts the **Referral path** template with the slash command `/referral path`; the template draws its chart and does not lock saving;
+2. adds a step (focus goes to its title), types its title, and moves it up (focus follows it to its new place, and the button is named "Move step 4, 'Bring your insurance card', up"); the step is then unreachable, saving locks and the notice names it;
+3. points the "Yes" choice of step 2 at it from the "Goes to" menu with the arrow keys, which unlocks saving;
+4. adds a choice (focus goes to its label) and removes it (focus goes to the previous choice's label);
+5. removes step 3, which the "No" choice leads to: the editor asks first, the question takes focus, "Keep it" returns focus to the remove button, and "Remove the step" removes it, clears the choice's target and sends focus to the previous step's title; saving locks until the choice is pointed at step 1;
+6. saves with Ctrl+S; the saved steps are the edited ones and the saved chart's fingerprint matches them.
+
+Two defects the pass found were fixed on this branch:
+
+- **The arrow keys left a menu.** The block editor moves focus to the next field when an arrow key is pressed in a block, so a keyboard user could not change a "Goes to" or "After this step" choice by its arrow keys. The form now keeps arrow, Home, End, Page Up and Page Down keys in a menu.
+- **The block crashed when its problem list grew.** WordPress's `Notice` speaks its content by rendering it to a string, and the "Go to step" buttons in the list use hooks, which broke that render once the list changed length. The list now gives `Notice` its sentences as text to speak.
+
+### The department-editor session
+
+Not held on this branch: it needs a department editor and the project owner, so it moved to [#15](https://github.com/UAMS-Web/uamswp-flowchart/issues/15), which records the findings here when it is held.
+
+### Decisions taken in this phase
+
+- **The editor's checks are a copy of the PHP checks,** held to them by a shared record, because the save lock must run in the editor and the page must apply the same rules.
+- **Removing a step clears the choices that led to it, and leaves a "next step" that led to it pointing at the removed id.** An empty "next step" means "the step below", so clearing it would send the reader on without a word; the left-over id is reported as `NEXT_NO_TARGET` and its menu reads "A step that was removed: choose another".
+- **The chart is redrawn 0.4 seconds after the steps stop changing,** only while the checks pass and the sanitizer drops nothing, and not when the fingerprint already matches. Storing it does not add an undo step. A chart over 204,800 bytes is not stored, and the editor says so; path rounding was not needed for any fixture.
+- **Mermaid loads the first time a Flowchart block mounts in the editor,** from the plugin's copy, and a failed load is retried on the next change.
+- **Step ids are made in the editor** (`fc` and eight random characters) and repaired when a block's steps were pasted without them or with duplicates.
+- **The editor gets its choices, limits and Mermaid's address from PHP** (`window.uamswpFlowchartEditor`), so the limits are written once.
+
+### Not yet measured
+
+- The keyboard pass with a screen reader running, and on macOS and Windows.
+- The editor at 200 and 400 percent zoom.

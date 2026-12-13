@@ -24,6 +24,7 @@ beforeEach(function (): void {
 it('registers its hooks on boot', function (): void {
     expectAdded('init')->once()->with([Plugin::class, 'load_textdomain']);
     expectAdded('init')->once()->with([Plugin::class, 'register_block']);
+    expectAdded('enqueue_block_editor_assets')->once()->with([Plugin::class, 'editor_data']);
 
     Plugin::boot();
 });
@@ -37,55 +38,210 @@ it('loads the translations from the languages folder', function (): void {
     Plugin::load_textdomain();
 });
 
-it('registers the block from its block.json folder with a render callback, then versions its stylesheet', function (): void {
-    Functions\expect('wp_styles')->atLeast()->once()->andReturn((object) ['registered' => []]);
-    Functions\expect('register_block_type')
-        ->once()
-        ->with('/plugins/uamswp-flowchart/blocks/flowchart', ['render_callback' => [Plugin::class, 'render_block']]);
+it('registers the helper scripts, then the block with a render callback, then versions its stylesheets', function (): void {
+    $calls = [];
+    Functions\when('plugins_url')->alias(static fn (string $path, string $file): string => 'https://example.test/wp-content/plugins/uamswp-flowchart/'.$path);
+    Functions\when('wp_register_script')->alias(static function (string $handle, string $src, array $deps, string $ver, bool $in_footer) use (&$calls): bool {
+        $calls[] = ['script', $handle, $src, $deps, $ver, $in_footer];
+
+        return true;
+    });
+    Functions\when('register_block_type')->alias(static function (string $dir, array $args) use (&$calls): bool {
+        $calls[] = ['block', $dir, $args];
+
+        return true;
+    });
+    Functions\when('wp_styles')->alias(static function () use (&$calls): object {
+        $calls[] = ['styles'];
+
+        return (object) ['registered' => []];
+    });
 
     Plugin::register_block();
+
+    $base = 'https://example.test/wp-content/plugins/uamswp-flowchart/blocks/flowchart/';
+    expect(array_slice($calls, 0, 4))->toBe([
+        ['script', 'uamswp-flowchart-mermaid-source', $base.'mermaid-source.js', [], '0.1.0', false],
+        ['script', 'uamswp-flowchart-fingerprint', $base.'fingerprint.js', [], '0.1.0', false],
+        ['script', 'uamswp-flowchart-checks', $base.'checks.js', [], '0.1.0', false],
+        ['block', '/plugins/uamswp-flowchart/blocks/flowchart', ['render_callback' => [Plugin::class, 'render_block']]],
+    ])->and(array_slice($calls, 4))->not->toBe([])
+        ->and(array_unique(array_column(array_slice($calls, 4), 0)))->toBe(['styles']);
 });
 
-it('versions the stylesheet by its file\'s modification time', function (): void {
+it('versions each helper script by its file, and Mermaid\'s address by its file', function (): void {
+    $root = sys_get_temp_dir().'/uamswp-fc-plugin-'.getmypid();
+    @mkdir($root.'/blocks/flowchart', 0777, true);
+    @mkdir($root.'/assets/vendor/mermaid', 0777, true);
+    // Each file gets its own past time, so a version read from the folder, or
+    // from another file, cannot match the one read from the right file.
+    $stamp = 1_000_000_000;
+    foreach (Plugin::helper_scripts() as $file) {
+        file_put_contents($root.'/blocks/flowchart/'.$file, '');
+        touch($root.'/blocks/flowchart/'.$file, $stamp += 1000);
+    }
+    file_put_contents($root.'/assets/vendor/mermaid/mermaid.min.js', '');
+    touch($root.'/assets/vendor/mermaid/mermaid.min.js', $stamp + 1000);
+    clearstatcache();
+    expect(filemtime($root.'/assets/vendor/mermaid/mermaid.min.js'))->not->toBe(filemtime($root.'/assets/vendor/mermaid'))
+        ->and(filemtime($root.'/blocks/flowchart/checks.js'))->not->toBe(filemtime($root.'/blocks/flowchart'));
+    $versions = [];
+    $inline = [];
+    Functions\stubTranslationFunctions();
+    Functions\when('plugins_url')->alias(static fn (string $path, string $file): string => 'https://example.test/'.basename(dirname($file)).'/'.$path);
+    Functions\when('wp_register_script')->alias(static function (string $handle, string $src, array $deps, string $ver) use (&$versions): bool {
+        $versions[$handle] = [$src, $ver];
+
+        return true;
+    });
+    Functions\when('register_block_type')->justReturn(true);
+    Functions\when('wp_styles')->justReturn((object) ['registered' => []]);
+    Functions\when('add_query_arg')->alias(static fn (string $key, string $value, string $url): string => $url.'?'.$key.'='.$value);
+    Functions\when('wp_json_encode')->alias(static fn (mixed $value): string|false => json_encode($value));
+    Functions\when('wp_add_inline_script')->alias(static function (string $handle, string $data) use (&$inline): bool {
+        $inline[] = $data;
+
+        return true;
+    });
+    Functions\expect('wp_set_script_translations')->once()->with('uamswp-flowchart-editor-script', 'uamswp-flowchart', $root.'/languages');
+
+    Plugin::register_block_from($root.'/uamswp-flowchart.php');
+    Plugin::editor_data_for($root.'/uamswp-flowchart.php');
+
+    $folder = basename($root);
+    foreach (Plugin::helper_scripts() as $handle => $file) {
+        expect($versions[$handle])->toBe(['https://example.test/'.$folder.'/blocks/flowchart/'.$file, (string) filemtime($root.'/blocks/flowchart/'.$file)])
+            ->and($versions[$handle][1])->not->toBe('0.1.0');
+    }
+    $data = json_decode(substr($inline[0], strlen('window.uamswpFlowchartEditor = '), -1), true);
+    expect($data['mermaidUrl'])->toBe('https://example.test/'.$folder.'/assets/vendor/mermaid/mermaid.min.js?ver='.filemtime($root.'/assets/vendor/mermaid/mermaid.min.js'));
+
+    foreach (Plugin::helper_scripts() as $file) {
+        unlink($root.'/blocks/flowchart/'.$file);
+    }
+    unlink($root.'/assets/vendor/mermaid/mermaid.min.js');
+    rmdir($root.'/assets/vendor/mermaid');
+    rmdir($root.'/assets/vendor');
+    rmdir($root.'/assets');
+    rmdir($root.'/blocks/flowchart');
+    rmdir($root.'/blocks');
+    rmdir($root);
+});
+
+it('versions a file by its modification time, or by the plugin version when it cannot be read', function (): void {
+    $file = sys_get_temp_dir().'/uamswp-fc-version-'.getmypid().'.js';
+    file_put_contents($file, '');
+    clearstatcache();
+
+    expect(Plugin::file_version($file))->toBe((string) filemtime($file))
+        ->and(Plugin::file_version($file))->not->toBe('0.1.0')
+        ->and(Plugin::file_version($file.'.missing'))->toBe('0.1.0');
+
+    unlink($file);
+});
+
+it('versions each stylesheet by its file\'s modification time', function (): void {
     $dir = sys_get_temp_dir().'/uamswp-fc-styles-'.getmypid();
     @mkdir($dir);
     file_put_contents($dir.'/style.css', '');
+    file_put_contents($dir.'/editor.css', '');
     clearstatcache();
-    $styles = (object) ['registered' => ['uamswp-flowchart-style' => (object) ['ver' => 'old']]];
+    $styles = (object) ['registered' => [
+        'uamswp-flowchart-style' => (object) ['ver' => 'old'],
+        'uamswp-flowchart-editor-style' => (object) ['ver' => 'old'],
+    ]];
     Functions\when('wp_styles')->justReturn($styles);
 
-    Plugin::version_stylesheet($dir);
+    Plugin::version_stylesheets($dir);
 
     expect($styles->registered['uamswp-flowchart-style']->ver)->toBe((string) filemtime($dir.'/style.css'))
-        ->and($styles->registered['uamswp-flowchart-style']->ver)->not->toBe('old');
+        ->and($styles->registered['uamswp-flowchart-editor-style']->ver)->toBe((string) filemtime($dir.'/editor.css'));
 
     unlink($dir.'/style.css');
+    unlink($dir.'/editor.css');
     rmdir($dir);
 });
 
-it('leaves the version alone when the stylesheet is missing or not registered', function (): void {
+it('leaves a version alone when its stylesheet is missing or not registered', function (): void {
     $dir = sys_get_temp_dir().'/uamswp-fc-styles-missing-'.getmypid();
     @mkdir($dir);
-    $styles = (object) ['registered' => ['uamswp-flowchart-style' => (object) ['ver' => 'old']]];
+    $styles = (object) ['registered' => [
+        'uamswp-flowchart-style' => (object) ['ver' => 'old'],
+        'uamswp-flowchart-editor-style' => (object) ['ver' => 'old'],
+    ]];
     Functions\when('wp_styles')->justReturn($styles);
 
-    Plugin::version_stylesheet($dir);
+    Plugin::version_stylesheets($dir);
     file_put_contents($dir.'/style.css', '');
+    file_put_contents($dir.'/editor.css', '');
     $unregistered = (object) ['registered' => []];
     Functions\when('wp_styles')->justReturn($unregistered);
-    Plugin::version_stylesheet($dir);
+    Plugin::version_stylesheets($dir);
 
     expect($styles->registered['uamswp-flowchart-style']->ver)->toBe('old')
+        ->and($styles->registered['uamswp-flowchart-editor-style']->ver)->toBe('old')
         ->and($unregistered->registered)->toBe([]);
 
     unlink($dir.'/style.css');
+    unlink($dir.'/editor.css');
     rmdir($dir);
 });
 
-it('declares the attributes the spec lists, with their defaults, and its stylesheet', function (): void {
+it('hands the editor script its choices, limits and Mermaid\'s address before it runs, and its translations', function (): void {
+    $inline = [];
+    Functions\stubTranslationFunctions();
+    Functions\when('plugins_url')->alias(static fn (string $path, string $file): string => 'https://example.test/wp-content/plugins/uamswp-flowchart/'.$path);
+    Functions\when('add_query_arg')->alias(static fn (string $key, string $value, string $url): string => $url.'?'.$key.'='.$value);
+    Functions\when('wp_json_encode')->alias(static fn (mixed $value): string|false => json_encode($value));
+    Functions\when('wp_add_inline_script')->alias(static function (string $handle, string $data, string $position) use (&$inline): bool {
+        $inline[] = [$handle, $data, $position];
+
+        return true;
+    });
+    Functions\expect('wp_set_script_translations')
+        ->once()
+        ->with('uamswp-flowchart-editor-script', 'uamswp-flowchart', '/plugins/uamswp-flowchart/languages');
+
+    Plugin::editor_data();
+
+    expect($inline)->toHaveCount(1)
+        ->and($inline[0][0])->toBe('uamswp-flowchart-editor-script')
+        ->and($inline[0][2])->toBe('before')
+        ->and($inline[0][1])->toStartWith('window.uamswpFlowchartEditor = ')
+        ->and($inline[0][1])->toEndWith(';');
+
+    $data = json_decode(substr($inline[0][1], strlen('window.uamswpFlowchartEditor = '), -1), true);
+
+    expect($data)->toBe([
+        'backgrounds' => [
+            ['value' => 'bg-white', 'label' => 'White'],
+            ['value' => 'bg-gray', 'label' => 'Gray'],
+            ['value' => 'bg-auto', 'label' => 'Auto'],
+        ],
+        'widths' => [
+            ['value' => 'wide', 'label' => 'Wide (1020px)'],
+            ['value' => 'content', 'label' => 'Content (630px)'],
+        ],
+        'limits' => ['steps' => 20, 'choices' => 4, 'title' => 80, 'details' => 300, 'label' => 40, 'chartBytes' => 204_800],
+        'mermaidUrl' => 'https://example.test/wp-content/plugins/uamswp-flowchart/assets/vendor/mermaid/mermaid.min.js?ver=0.1.0',
+    ]);
+});
+
+it('lists the helper scripts as the editor script\'s dependencies, and ships each one', function (): void {
+    $dir = dirname(__DIR__, 2).'/blocks/flowchart';
+    $asset = require $dir.'/index.asset.php';
+
+    foreach (Plugin::helper_scripts() as $handle => $file) {
+        expect($asset['dependencies'])->toContain($handle)
+            ->and(is_file($dir.'/'.$file))->toBeTrue();
+    }
+});
+
+it('declares the attributes the spec lists, with their defaults, and its stylesheets', function (): void {
     $metadata = json_decode((string) file_get_contents(dirname(__DIR__, 2).'/blocks/flowchart/block.json'), true);
 
     expect($metadata['style'] ?? null)->toBe('file:./style.css')
+        ->and($metadata['editorStyle'] ?? null)->toBe('file:./editor.css')
         ->and(array_map(static fn (array $attribute): array => [$attribute['type'], $attribute['default']], $metadata['attributes'] ?? []))->toBe([
             'title' => ['string', ''],
             'headingLevel' => ['integer', 2],

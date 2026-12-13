@@ -2,7 +2,7 @@
 
 A WordPress block plugin for UAMS sites. The **Flowchart** block (`uamswp/flowchart`) shows a process (a referral path, an eligibility check, intake steps) without asking the editor to draw anything: the editor enters a title and an ordered list of steps, and the block shows them as a numbered text version and a chart drawn from the same steps.
 
-**Status:** the plugin is being built. This version registers an empty block; the step editor, the text version and the chart follow, in the order [`docs/SPEC.md`](docs/SPEC.md) sets out. The build spec is the reference for what v1 does, and the decision log is [`docs/DECISIONS.md`](docs/DECISIONS.md).
+**Status:** the plugin is being built. The block, its editor, the text version and the chart work; the wiki and the manual accessibility checks before v0.1.0 follow, in the order [`docs/SPEC.md`](docs/SPEC.md) sets out. The build spec is the reference for what v1 does, and the decision log is [`docs/DECISIONS.md`](docs/DECISIONS.md).
 
 Task guides, reference and troubleshooting are in the repository's wiki, published from [`docs/wiki/`](docs/wiki/Home.md).
 
@@ -46,6 +46,10 @@ composer test:phpcs                   # WordPress security sniffs
 composer test:refactor                # Rector, dry run
 composer check:archive                # the download holds only what the plugin runs
 npm ci && npm run spell               # cspell, with cspell.json and project-words.txt
+npm run test:js                       # the editor's helper scripts, under Node
+npm run test:chart                    # Mermaid draws every fixture, in Chrome
+npm run test:a11y                     # axe, reflow and forced colors on the rendered block
+FC_URL=… FC_USER=… FC_PASS=… npm run a11y:editor   # the editor checks, against a disposable site
 LINT_PHP=/path/to/php8.2 composer lint:floor   # parse shipped files on the floor PHP
 ```
 
