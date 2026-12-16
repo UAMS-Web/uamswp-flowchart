@@ -1,0 +1,357 @@
+{
+	"title": "bushy",
+	"headingLevel": 2,
+	"intro": "A top entry, four deputies, and the rest shared round the deputies, every field at its proposed limit. The measurement reads its first N entries.",
+	"entries": [
+		{
+			"id": "e1",
+			"name": "Alexandra Q. Abernathy-Castellanos, M.D., Ph.D., M.P.H., F.A",
+			"title": "Associate Vice Chancellor for Clinical Programs and Quality Improvement and Facu",
+			"note": "Interim, also directs the Office of Strategic Planning and R",
+			"reportsTo": ""
+		},
+		{
+			"id": "e2",
+			"name": "Benjamin Q. Blackwood-Fitzgerald, M.D., Ph.D., M.P.H., F.A.C",
+			"title": "Associate Vice Chancellor for Graduate Medical Education and Accreditation and D",
+			"note": "Interim, also directs the Center for Health Equity and Regio",
+			"reportsTo": "e1"
+		},
+		{
+			"id": "e3",
+			"name": "Catherine Q. Carrington-Delacroix, M.D., Ph.D., M.P.H., F.A.",
+			"title": "Associate Vice Chancellor for Research Administration and Sponsored Programs and",
+			"note": "Interim, also directs the Translational Research Institute a",
+			"reportsTo": "e1"
+		},
+		{
+			"id": "e4",
+			"name": "Dominic Q. Dunleavy-Hargreaves, M.D., Ph.D., M.P.H., F.A.C.S",
+			"title": "Associate Vice Chancellor for Faculty Affairs, Development and Recognition and I",
+			"note": "Interim, also directs the Office of Continuing Education and",
+			"reportsTo": "e1"
+		},
+		{
+			"id": "e5",
+			"name": "Eleanor Q. Ellsworth-Montgomery, M.D., Ph.D., M.P.H., F.A.C.",
+			"title": "Associate Vice Chancellor for Diversity, Equity and Inclusion Initiatives and Fi",
+			"note": "Interim, also directs the Office of Strategic Planning and R",
+			"reportsTo": "e1"
+		},
+		{
+			"id": "e6",
+			"name": "Francisco Q. Fairweather-Kensington, M.D., Ph.D., M.P.H., F.",
+			"title": "Associate Vice Chancellor for Community Outreach and Regional Partnerships and C",
+			"note": "Interim, also directs the Center for Health Equity and Regio",
+			"reportsTo": "e2"
+		},
+		{
+			"id": "e7",
+			"name": "Gabrielle Q. Garrison-Whitfield, M.D., Ph.D., M.P.H., F.A.C.",
+			"title": "Associate Vice Chancellor for Information Technology and Digital Strategy and Gr",
+			"note": "Interim, also directs the Translational Research Institute a",
+			"reportsTo": "e3"
+		},
+		{
+			"id": "e8",
+			"name": "Harrison Q. Huntington-Beauregard, M.D., Ph.D., M.P.H., F.A.",
+			"title": "Associate Vice Chancellor for Finance, Budget Planning and Administration and Re",
+			"note": "Interim, also directs the Office of Continuing Education and",
+			"reportsTo": "e4"
+		},
+		{
+			"id": "e9",
+			"name": "Isabella Q. Isherwood-Pemberton, M.D., Ph.D., M.P.H., F.A.C.",
+			"title": "Associate Vice Chancellor for Clinical Programs and Quality Improvement and Facu",
+			"note": "Interim, also directs the Office of Strategic Planning and R",
+			"reportsTo": "e5"
+		},
+		{
+			"id": "e10",
+			"name": "Jonathan Q. Jefferson-Lockhart, M.D., Ph.D., M.P.H., F.A.C.S",
+			"title": "Associate Vice Chancellor for Graduate Medical Education and Accreditation and D",
+			"note": "Interim, also directs the Center for Health Equity and Regio",
+			"reportsTo": "e2"
+		},
+		{
+			"id": "e11",
+			"name": "Katherine Q. Abernathy-Castellanos, M.D., Ph.D., M.P.H., F.A",
+			"title": "Associate Vice Chancellor for Research Administration and Sponsored Programs and",
+			"note": "Interim, also directs the Translational Research Institute a",
+			"reportsTo": "e3"
+		},
+		{
+			"id": "e12",
+			"name": "Leonardo Q. Blackwood-Fitzgerald, M.D., Ph.D., M.P.H., F.A.C",
+			"title": "Associate Vice Chancellor for Faculty Affairs, Development and Recognition and I",
+			"note": "Interim, also directs the Office of Continuing Education and",
+			"reportsTo": "e4"
+		},
+		{
+			"id": "e13",
+			"name": "Margaret Q. Carrington-Delacroix, M.D., Ph.D., M.P.H., F.A.C",
+			"title": "Associate Vice Chancellor for Diversity, Equity and Inclusion Initiatives and Fi",
+			"note": "Interim, also directs the Office of Strategic Planning and R",
+			"reportsTo": "e5"
+		},
+		{
+			"id": "e14",
+			"name": "Nathaniel Q. Dunleavy-Hargreaves, M.D., Ph.D., M.P.H., F.A.C",
+			"title": "Associate Vice Chancellor for Community Outreach and Regional Partnerships and C",
+			"note": "Interim, also directs the Center for Health Equity and Regio",
+			"reportsTo": "e2"
+		},
+		{
+			"id": "e15",
+			"name": "Olivia Q. Ellsworth-Montgomery, M.D., Ph.D., M.P.H., F.A.C.S",
+			"title": "Associate Vice Chancellor for Information Technology and Digital Strategy and Gr",
+			"note": "Interim, also directs the Translational Research Institute a",
+			"reportsTo": "e3"
+		},
+		{
+			"id": "e16",
+			"name": "Patricia Q. Fairweather-Kensington, M.D., Ph.D., M.P.H., F.A",
+			"title": "Associate Vice Chancellor for Finance, Budget Planning and Administration and Re",
+			"note": "Interim, also directs the Office of Continuing Education and",
+			"reportsTo": "e4"
+		},
+		{
+			"id": "e17",
+			"name": "Quentin Q. Garrison-Whitfield, M.D., Ph.D., M.P.H., F.A.C.S.",
+			"title": "Associate Vice Chancellor for Clinical Programs and Quality Improvement and Facu",
+			"note": "Interim, also directs the Office of Strategic Planning and R",
+			"reportsTo": "e5"
+		},
+		{
+			"id": "e18",
+			"name": "Rosalind Q. Huntington-Beauregard, M.D., Ph.D., M.P.H., F.A.",
+			"title": "Associate Vice Chancellor for Graduate Medical Education and Accreditation and D",
+			"note": "Interim, also directs the Center for Health Equity and Regio",
+			"reportsTo": "e2"
+		},
+		{
+			"id": "e19",
+			"name": "Sebastian Q. Isherwood-Pemberton, M.D., Ph.D., M.P.H., F.A.C",
+			"title": "Associate Vice Chancellor for Research Administration and Sponsored Programs and",
+			"note": "Interim, also directs the Translational Research Institute a",
+			"reportsTo": "e3"
+		},
+		{
+			"id": "e20",
+			"name": "Theodora Q. Jefferson-Lockhart, M.D., Ph.D., M.P.H., F.A.C.S",
+			"title": "Associate Vice Chancellor for Faculty Affairs, Development and Recognition and I",
+			"note": "Interim, also directs the Office of Continuing Education and",
+			"reportsTo": "e4"
+		},
+		{
+			"id": "e21",
+			"name": "Ursula Q. Abernathy-Castellanos, M.D., Ph.D., M.P.H., F.A.C.",
+			"title": "Associate Vice Chancellor for Diversity, Equity and Inclusion Initiatives and Fi",
+			"note": "Interim, also directs the Office of Strategic Planning and R",
+			"reportsTo": "e5"
+		},
+		{
+			"id": "e22",
+			"name": "Valentina Q. Blackwood-Fitzgerald, M.D., Ph.D., M.P.H., F.A.",
+			"title": "Associate Vice Chancellor for Community Outreach and Regional Partnerships and C",
+			"note": "Interim, also directs the Center for Health Equity and Regio",
+			"reportsTo": "e2"
+		},
+		{
+			"id": "e23",
+			"name": "Wilhelmina Q. Carrington-Delacroix, M.D., Ph.D., M.P.H., F.A",
+			"title": "Associate Vice Chancellor for Information Technology and Digital Strategy and Gr",
+			"note": "Interim, also directs the Translational Research Institute a",
+			"reportsTo": "e3"
+		},
+		{
+			"id": "e24",
+			"name": "Xavier Q. Dunleavy-Hargreaves, M.D., Ph.D., M.P.H., F.A.C.S.",
+			"title": "Associate Vice Chancellor for Finance, Budget Planning and Administration and Re",
+			"note": "Interim, also directs the Office of Continuing Education and",
+			"reportsTo": "e4"
+		},
+		{
+			"id": "e25",
+			"name": "Yolanda Q. Ellsworth-Montgomery, M.D., Ph.D., M.P.H., F.A.C.",
+			"title": "Associate Vice Chancellor for Clinical Programs and Quality Improvement and Facu",
+			"note": "Interim, also directs the Office of Strategic Planning and R",
+			"reportsTo": "e5"
+		},
+		{
+			"id": "e26",
+			"name": "Zachariah Q. Fairweather-Kensington, M.D., Ph.D., M.P.H., F.",
+			"title": "Associate Vice Chancellor for Graduate Medical Education and Accreditation and D",
+			"note": "Interim, also directs the Center for Health Equity and Regio",
+			"reportsTo": "e2"
+		},
+		{
+			"id": "e27",
+			"name": "Annabelle Q. Garrison-Whitfield, M.D., Ph.D., M.P.H., F.A.C.",
+			"title": "Associate Vice Chancellor for Research Administration and Sponsored Programs and",
+			"note": "Interim, also directs the Translational Research Institute a",
+			"reportsTo": "e3"
+		},
+		{
+			"id": "e28",
+			"name": "Bartholomew Q. Huntington-Beauregard, M.D., Ph.D., M.P.H., F",
+			"title": "Associate Vice Chancellor for Faculty Affairs, Development and Recognition and I",
+			"note": "Interim, also directs the Office of Continuing Education and",
+			"reportsTo": "e4"
+		},
+		{
+			"id": "e29",
+			"name": "Cordelia Q. Isherwood-Pemberton, M.D., Ph.D., M.P.H., F.A.C.",
+			"title": "Associate Vice Chancellor for Diversity, Equity and Inclusion Initiatives and Fi",
+			"note": "Interim, also directs the Office of Strategic Planning and R",
+			"reportsTo": "e5"
+		},
+		{
+			"id": "e30",
+			"name": "Demetrius Q. Jefferson-Lockhart, M.D., Ph.D., M.P.H., F.A.C.",
+			"title": "Associate Vice Chancellor for Community Outreach and Regional Partnerships and C",
+			"note": "Interim, also directs the Center for Health Equity and Regio",
+			"reportsTo": "e2"
+		},
+		{
+			"id": "e31",
+			"name": "Evangeline Q. Abernathy-Castellanos, M.D., Ph.D., M.P.H., F.",
+			"title": "Associate Vice Chancellor for Information Technology and Digital Strategy and Gr",
+			"note": "Interim, also directs the Translational Research Institute a",
+			"reportsTo": "e3"
+		},
+		{
+			"id": "e32",
+			"name": "Frederick Q. Blackwood-Fitzgerald, M.D., Ph.D., M.P.H., F.A.",
+			"title": "Associate Vice Chancellor for Finance, Budget Planning and Administration and Re",
+			"note": "Interim, also directs the Office of Continuing Education and",
+			"reportsTo": "e4"
+		},
+		{
+			"id": "e33",
+			"name": "Genevieve Q. Carrington-Delacroix, M.D., Ph.D., M.P.H., F.A.",
+			"title": "Associate Vice Chancellor for Clinical Programs and Quality Improvement and Facu",
+			"note": "Interim, also directs the Office of Strategic Planning and R",
+			"reportsTo": "e5"
+		},
+		{
+			"id": "e34",
+			"name": "Humphrey Q. Dunleavy-Hargreaves, M.D., Ph.D., M.P.H., F.A.C.",
+			"title": "Associate Vice Chancellor for Graduate Medical Education and Accreditation and D",
+			"note": "Interim, also directs the Center for Health Equity and Regio",
+			"reportsTo": "e2"
+		},
+		{
+			"id": "e35",
+			"name": "Imogen Q. Ellsworth-Montgomery, M.D., Ph.D., M.P.H., F.A.C.S",
+			"title": "Associate Vice Chancellor for Research Administration and Sponsored Programs and",
+			"note": "Interim, also directs the Translational Research Institute a",
+			"reportsTo": "e3"
+		},
+		{
+			"id": "e36",
+			"name": "Jeremiah Q. Fairweather-Kensington, M.D., Ph.D., M.P.H., F.A",
+			"title": "Associate Vice Chancellor for Faculty Affairs, Development and Recognition and I",
+			"note": "Interim, also directs the Office of Continuing Education and",
+			"reportsTo": "e4"
+		},
+		{
+			"id": "e37",
+			"name": "Kassandra Q. Garrison-Whitfield, M.D., Ph.D., M.P.H., F.A.C.",
+			"title": "Associate Vice Chancellor for Diversity, Equity and Inclusion Initiatives and Fi",
+			"note": "Interim, also directs the Office of Strategic Planning and R",
+			"reportsTo": "e5"
+		},
+		{
+			"id": "e38",
+			"name": "Lysander Q. Huntington-Beauregard, M.D., Ph.D., M.P.H., F.A.",
+			"title": "Associate Vice Chancellor for Community Outreach and Regional Partnerships and C",
+			"note": "Interim, also directs the Center for Health Equity and Regio",
+			"reportsTo": "e2"
+		},
+		{
+			"id": "e39",
+			"name": "Maximilian Q. Isherwood-Pemberton, M.D., Ph.D., M.P.H., F.A.",
+			"title": "Associate Vice Chancellor for Information Technology and Digital Strategy and Gr",
+			"note": "Interim, also directs the Translational Research Institute a",
+			"reportsTo": "e3"
+		},
+		{
+			"id": "e40",
+			"name": "Natalia Q. Jefferson-Lockhart, M.D., Ph.D., M.P.H., F.A.C.S.",
+			"title": "Associate Vice Chancellor for Finance, Budget Planning and Administration and Re",
+			"note": "Interim, also directs the Office of Continuing Education and",
+			"reportsTo": "e4"
+		},
+		{
+			"id": "e41",
+			"name": "Alexandra Q. Abernathy-Castellanos, M.D., Ph.D., M.P.H., F.A",
+			"title": "Associate Vice Chancellor for Clinical Programs and Quality Improvement and Facu",
+			"note": "Interim, also directs the Office of Strategic Planning and R",
+			"reportsTo": "e5"
+		},
+		{
+			"id": "e42",
+			"name": "Benjamin Q. Blackwood-Fitzgerald, M.D., Ph.D., M.P.H., F.A.C",
+			"title": "Associate Vice Chancellor for Graduate Medical Education and Accreditation and D",
+			"note": "Interim, also directs the Center for Health Equity and Regio",
+			"reportsTo": "e2"
+		},
+		{
+			"id": "e43",
+			"name": "Catherine Q. Carrington-Delacroix, M.D., Ph.D., M.P.H., F.A.",
+			"title": "Associate Vice Chancellor for Research Administration and Sponsored Programs and",
+			"note": "Interim, also directs the Translational Research Institute a",
+			"reportsTo": "e3"
+		},
+		{
+			"id": "e44",
+			"name": "Dominic Q. Dunleavy-Hargreaves, M.D., Ph.D., M.P.H., F.A.C.S",
+			"title": "Associate Vice Chancellor for Faculty Affairs, Development and Recognition and I",
+			"note": "Interim, also directs the Office of Continuing Education and",
+			"reportsTo": "e4"
+		},
+		{
+			"id": "e45",
+			"name": "Eleanor Q. Ellsworth-Montgomery, M.D., Ph.D., M.P.H., F.A.C.",
+			"title": "Associate Vice Chancellor for Diversity, Equity and Inclusion Initiatives and Fi",
+			"note": "Interim, also directs the Office of Strategic Planning and R",
+			"reportsTo": "e5"
+		},
+		{
+			"id": "e46",
+			"name": "Francisco Q. Fairweather-Kensington, M.D., Ph.D., M.P.H., F.",
+			"title": "Associate Vice Chancellor for Community Outreach and Regional Partnerships and C",
+			"note": "Interim, also directs the Center for Health Equity and Regio",
+			"reportsTo": "e2"
+		},
+		{
+			"id": "e47",
+			"name": "Gabrielle Q. Garrison-Whitfield, M.D., Ph.D., M.P.H., F.A.C.",
+			"title": "Associate Vice Chancellor for Information Technology and Digital Strategy and Gr",
+			"note": "Interim, also directs the Translational Research Institute a",
+			"reportsTo": "e3"
+		},
+		{
+			"id": "e48",
+			"name": "Harrison Q. Huntington-Beauregard, M.D., Ph.D., M.P.H., F.A.",
+			"title": "Associate Vice Chancellor for Finance, Budget Planning and Administration and Re",
+			"note": "Interim, also directs the Office of Continuing Education and",
+			"reportsTo": "e4"
+		},
+		{
+			"id": "e49",
+			"name": "Isabella Q. Isherwood-Pemberton, M.D., Ph.D., M.P.H., F.A.C.",
+			"title": "Associate Vice Chancellor for Clinical Programs and Quality Improvement and Facu",
+			"note": "Interim, also directs the Office of Strategic Planning and R",
+			"reportsTo": "e5"
+		},
+		{
+			"id": "e50",
+			"name": "Jonathan Q. Jefferson-Lockhart, M.D., Ph.D., M.P.H., F.A.C.S",
+			"title": "Associate Vice Chancellor for Graduate Medical Education and Accreditation and D",
+			"note": "Interim, also directs the Center for Health Equity and Regio",
+			"reportsTo": "e2"
+		}
+	]
+}

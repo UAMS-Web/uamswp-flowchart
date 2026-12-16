@@ -41,6 +41,9 @@
         // Mermaid's committed browser build, and charts it drew: minified code and path data.
         "assets/vendor/**",
         "tests/Fixtures/*.svg",
+        // The org chart fixtures: invented personal names, and titles cut at the field limits mid-word
+        // so every field is exactly its maximum length (docs/ORG-CHART-SPEC.md, section 6).
+        "tests/Fixtures/org-chart/*.json",
         "public/build/**",
         "public/vendor/**",
         "build/**",
