@@ -1,0 +1,91 @@
+{
+	"title": "typical",
+	"headingLevel": 2,
+	"intro": "A college leadership chart at ordinary lengths, shaped like the knowledge base example.",
+	"entries": [
+		{
+			"id": "e1",
+			"name": "Jordan Ellis, M.D.",
+			"title": "Dean",
+			"note": "",
+			"reportsTo": ""
+		},
+		{
+			"id": "e2",
+			"name": "Priya Natarajan, M.D.",
+			"title": "Senior Associate Dean for Academic Affairs",
+			"note": "",
+			"reportsTo": "e1"
+		},
+		{
+			"id": "e3",
+			"name": "Marcus Webb",
+			"title": "Chief Financial Officer",
+			"note": "",
+			"reportsTo": "e1"
+		},
+		{
+			"id": "e4",
+			"name": "Hannah Okafor, Ph.D.",
+			"title": "Associate Dean for Research",
+			"note": "",
+			"reportsTo": "e1"
+		},
+		{
+			"id": "e5",
+			"name": "",
+			"title": "Associate Dean for Student Affairs",
+			"note": "Position open",
+			"reportsTo": "e2"
+		},
+		{
+			"id": "e6",
+			"name": "Samuel Ortiz, M.D.",
+			"title": "Chair, Department of Internal Medicine",
+			"note": "",
+			"reportsTo": "e1"
+		},
+		{
+			"id": "e7",
+			"name": "Leah Brennan, M.D.",
+			"title": "Chair, Department of Surgery",
+			"note": "",
+			"reportsTo": "e1"
+		},
+		{
+			"id": "e8",
+			"name": "David Kim, M.D.",
+			"title": "Chair, Department of Pediatrics",
+			"note": "",
+			"reportsTo": "e1"
+		},
+		{
+			"id": "e9",
+			"name": "Amara Mensah, M.D.",
+			"title": "Chair, Department of Psychiatry",
+			"note": "",
+			"reportsTo": "e1"
+		},
+		{
+			"id": "e10",
+			"name": "Rachel Stone",
+			"title": "Director of Finance",
+			"note": "",
+			"reportsTo": "e3"
+		},
+		{
+			"id": "e11",
+			"name": "Tomás Herrera",
+			"title": "Director of Research Operations",
+			"note": "",
+			"reportsTo": "e4"
+		},
+		{
+			"id": "e12",
+			"name": "Grace Liu, Ed.D.",
+			"title": "Assistant Dean for Admissions",
+			"note": "",
+			"reportsTo": "e2"
+		}
+	]
+}
