@@ -6,6 +6,10 @@ inputs:
     description: The PHP version to install.
     required: false
     default: '8.4'
+  root:
+    description: Install the root Composer setup. Its development tools need PHP 8.4, so a job on an older PHP turns it off.
+    required: false
+    default: 'true'
   integration:
     description: Also install the Integration suite's own Composer setup (tests/Integration).
     required: false
@@ -34,6 +38,7 @@ runs:
         restore-keys: composer-${{ runner.os }}-
 
     - name: Install Composer dependencies
+      if: inputs.root == 'true'
       shell: bash
       run: composer install --no-interaction --no-progress --prefer-dist
 

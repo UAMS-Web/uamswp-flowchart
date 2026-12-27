@@ -272,6 +272,7 @@ inrun
 inscore
 insipidus
 inspectable
+instantiator
 insteadof
 institutionalcomplex
 Interventional

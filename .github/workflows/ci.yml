@@ -89,14 +89,21 @@ jobs:
       changed-tests-paths: tests/Unit
 
   integration:
-    name: Integration (${{ matrix.mode }})
+    name: Integration (${{ matrix.name }})
     if: ${{ !github.event.repository.private || vars.RUN_REMOTE_CI == 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     strategy:
       fail-fast: false
       matrix:
-        mode: [single, multisite]
+        # `wordpress` and `php` on the first two legs are what most sites run; the last leg is the
+        # plugin's declared floor, `Requires at least` and `Requires PHP` (docs/DECISIONS.md).
+        # The floor leg skips the root Composer install: the root development tools need PHP 8.4,
+        # and the suite runs from tests/Integration's own setup.
+        include:
+          - { name: single, multisite: '0', wordpress: '7.0.8', php: '8.4', root: 'true' }
+          - { name: multisite, multisite: '1', wordpress: '7.0.8', php: '8.4', root: 'true' }
+          - { name: floor, multisite: '0', wordpress: '6.8', php: '8.2', root: 'false' }
     services:
       mysql:
         image: mysql:8.0
@@ -113,17 +120,19 @@ jobs:
     env:
       WP_TESTS_ABSPATH: /tmp/wordpress
       WP_TESTS_DB_HOST: 127.0.0.1
-      WP_MULTISITE: ${{ matrix.mode == 'multisite' && '1' || '0' }}
+      WP_MULTISITE: ${{ matrix.multisite }}
     steps:
       - uses: actions/checkout@v7
       - uses: ./.github/actions/setup
         with:
+          php-version: ${{ matrix.php }}
+          root: ${{ matrix.root }}
           integration: 'true'
-      # The WordPress core copy the suite boots; the version is the one the sites run
-      # (docs/DECISIONS.md), matching wp-phpunit in tests/Integration/composer.json.
+      # The WordPress core copy the suite boots (docs/DECISIONS.md). wp-phpunit in
+      # tests/Integration/composer.json matches the version most sites run.
       - name: Download WordPress
         env:
-          WP_VERSION: '7.0.8'
+          WP_VERSION: ${{ matrix.wordpress }}
         run: |
           mkdir -p "$WP_TESTS_ABSPATH"
           curl -fsSL "https://wordpress.org/wordpress-${WP_VERSION}.tar.gz" | tar -xz -C "$WP_TESTS_ABSPATH" --strip-components=1
