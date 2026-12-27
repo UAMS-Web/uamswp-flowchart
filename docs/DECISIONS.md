@@ -229,3 +229,13 @@ Entries run oldest first, so a new entry is appended to the end of the file. Eve
 **Rejected.** Mutating everything on every pull request, which repeats the work for files that did not change.
 
 **Companion.** https://github.com/UAMS-Web/uamswp-flowchart/issues/50
+
+## 2026-12-27 The integration suite also runs at the floor, WordPress 6.8 on PHP 8.2 (#48)
+
+**Decision.** `integration` gains a third leg, `Integration (floor)`: WordPress 6.8 on PHP 8.2, single site. It is part of the required `CI` result through the `integration` job. `tests/Integration/composer.json` resolves against PHP 8.2 (`config.platform.php` is `8.2.0`), which moves `doctrine/instantiator` from 2.1.0, which needs PHP 8.4, to 2.0.0. The leg does not install the root Composer setup: the root development tools need PHP 8.4, the plugin has no runtime dependency, and the suite loads only `tests/Integration/vendor`. `wp-phpunit` stays at `~7.0.0` on all three legs. `phpcs.xml.dist` now names 6.8 as the oldest supported WordPress, as the plugin header does. This supersedes the part of the 2026-11-02 entry (#6, a copy of the template's own) that left the integration suite on 7.0 alone.
+
+**Why.** Static analysis against 6.8 stubs and a PHP 8.2 syntax check run no code, so nothing showed that the plugin works on the versions its header declares.
+
+**Rejected.** Checking the floor by static analysis and lint only. The shared chain's own floor legs (`integration: true`), which have no multisite leg. Lowering the root setup to PHP 8.2, which would hold back the unit suite's tools for a job that does not use them.
+
+**Companion.** https://github.com/UAMS-Web/wordpress-plugin-template/issues/116
