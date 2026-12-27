@@ -185,7 +185,7 @@ Entries run oldest first, so a new entry is appended to the end of the file. Eve
 **Decision.**
 
 - **Phase 1 gate case 1 is revised and passes.** A label is written as typed inside double quotes, with only what Mermaid would read as syntax changed (straight quotes to curly quotes, `<` and `>` to `‹` and `›`, word joiners in `%%`, a leading backtick and entity-like text, control characters to spaces). The case now requires that Mermaid parses every fixture and every printable ASCII character in a title, that each label shows as typed apart from those changes, and that no chart holds a `script`, `foreignObject` or `on*` attribute.
-- **`playwright-core` 1.66.0 and `axe-core` 4.14.1 are approved as development dependencies.** They drive the chart check and the accessibility check in Chrome, locally and in CI, and are not in the download.
+- **`playwright-core` 1.66.1 (1.66.0 until 2026-12-27) and `axe-core` 4.14.1 are approved as development dependencies.** They drive the chart check and the accessibility check in Chrome, locally and in CI, and are not in the download.
 
 **Why.** The case's original wording rested on an assumption the gate disproved: with `htmlLabels: false`, which keeps `foreignObject` out of the chart, Mermaid 12.4.1 shows `#35;` and the like as typed, so "Call #5" would read "Call &#35;5". `&lt;` does decode, but Mermaid breaks a long word one character at a time and an entity split across two lines shows as typed. What the case protects, that no title can change the diagram's syntax or put markup in the chart, is checked directly, and the check fails when the label rules are switched off. The two packages are the versions the Infographic uses, and the spec's checks name both tools.
 
