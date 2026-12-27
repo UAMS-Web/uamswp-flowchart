@@ -42,7 +42,10 @@
             "@test:integration"
         ],
         "test:unit": "pest",
-        "mutate": "pest --mutate --path=includes",
+        "mutate": [
+            "Composer\\Config::disableProcessTimeout",
+            "pest --mutate --path=includes"
+        ],
         "test:integration": "@php tests/Integration/vendor/bin/phpunit --configuration tests/Integration/phpunit.xml",
         "test:phpcs": "phpcs",
         "test:pint": "pint --test",

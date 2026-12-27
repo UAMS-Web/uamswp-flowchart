@@ -106,6 +106,8 @@ Entries run oldest first, so a new entry is appended to the end of the file. Eve
 
 ## 2026-11-12 The template's `checks` call runs all three operating systems and mutation testing (#30)
 
+**Superseded in part.** The operating systems: see the entry of 2026-12-26 (#49). Mutation testing stays on.
+
 **Decision.** The `checks` call drops `linux-only: true` and `mutate: false`, so the chain runs its Linux, Windows and macOS legs and its mutation job. The pin moves from commit `200584d8864e515a8f4801851fdf0cf6ae72e523` to the tag `v0.10.1`, which carries the plugin inputs. The other inputs are unchanged. This supersedes the `linux-only`, `mutate` and pin parts of the entry of 2026-11-08 (#19).
 
 **Why.** The check in `UAMS-Web/uams-ci-workflows#39` reads the template's CI run at each new release and needs every job the chain defines to have run. A tag is also a pin that a newer-chain change can move deliberately, where a bare commit cannot be told from an arbitrary one.
@@ -115,6 +117,8 @@ Entries run oldest first, so a new entry is appended to the end of the file. Eve
 **Companion.** https://github.com/UAMS-Web/wordpress-plugin-template/issues/30
 
 ## 2026-11-14 The template checks each chain release's runner legs with `legs` (#32)
+
+**Superseded.** See the entry of 2026-12-26 (#49).
 
 **Decision.** `ci.yml` gains a `legs` job that calls `UAMS-Web/uams-ci-workflows/.github/workflows/runner-legs.yml` with `needs: [checks]`, `if: always()` and read permissions on contents, actions and checks. Both pins, the `checks` call and `legs`, move to the tag `v0.11.1`, the first to carry a working `runner-legs.yml` (`v0.11.0` carries it but reads an empty `github.job_workflow_sha`, `UAMS-Web/uams-ci-workflows#49`), and must name the same commit. `CI` needs `checks`, `legs` and `integration`.
 
@@ -206,3 +210,22 @@ Entries run oldest first, so a new entry is appended to the end of the file. Eve
 
 **Companion.** https://github.com/UAMS-Web/uamswp-flowchart/issues/20; the build spec is #22
 
+## 2026-12-26 The jobs follow the runners of the shared chain, and the `legs` job goes (#49)
+
+**Decision.** The `checks` call keeps `linux-only: false`, so each job runs on the systems the shared chain classifies it for: the unit suite on Linux, Windows and macOS, the other jobs on Linux. The `legs` job is removed. This supersedes the runner part of the entry of 2026-11-12 (#30) and the entry of 2026-11-14 (#32), both copied from the plugin template with their issue numbers.
+
+**Why.** `UAMS-Web/uams-claude-skills#1387` sets one rule for each type of job in every public plugin. Unit tests use file paths and run commands, which differ between systems, and the plugins are developed on Windows and macOS. `legs` proves each release of the shared chain, which `UAMS-Web/wordpress-plugin-template` does for every repository. Until the chain moves the audit of the mutation annotations to Linux, that job runs on three systems as well.
+
+**Rejected.** `all-platform-jobs: pest`, which keeps the audit of the annotations on Linux today, but has to be edited in each plugin that turns on another job the chain runs on three systems. Linux for every job, which `UAMS-Web/wordpress-plugin-template#117` chose and `UAMS-Web/uams-claude-skills#1387` supersedes.
+
+**Companion.** https://github.com/UAMS-Web/uamswp-flowchart/issues/49
+
+## 2026-12-26 A weekly run mutates all of `includes/` (#50)
+
+**Decision.** `ci.yml` runs on Mondays at 07:17 UTC as well, and `composer mutate` lifts Composer's 300-second limit on a script.
+
+**Why.** A pull request or a push mutates only the files it changes, so a test weakened without a change under `includes/` can leave a mutant alive that no run reports. A full pass on a developer's machine can take longer than 300 seconds, and Composer would then stop it.
+
+**Rejected.** Mutating everything on every pull request, which repeats the work for files that did not change.
+
+**Companion.** https://github.com/UAMS-Web/uamswp-flowchart/issues/50

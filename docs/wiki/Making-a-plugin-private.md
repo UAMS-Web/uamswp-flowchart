@@ -3,7 +3,7 @@ A plugin is public by default, where GitHub Actions minutes are free. A plugin t
 ## Steps
 
 1. Make the repository private.
-2. Keep `.github/workflows/ci.yml`. With `RUN_REMOTE_CI` off, the `checks`, `legs`, `integration` and `spell` jobs are skipped, and `CI` reports success after printing that no chain ran.
+2. Keep `.github/workflows/ci.yml`. With `RUN_REMOTE_CI` off, the `checks`, `integration`, `spell` and `chart` jobs are skipped, and `CI` reports success after printing that no chain ran.
 3. Run the same checks with the shared local CI runner: the `local-ci` skill and its `local-ci.json` template, which the shared sync delivers once the plugin is onboarded.
 4. Do not require `CI` in a ruleset while the variable is off, and remove the requirement if a ruleset already has it. Its success then proves nothing about the code.
 5. Keep `.github/workflows/release.yml`. It runs only when a release is published.
