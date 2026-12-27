@@ -224,7 +224,7 @@ Entries run oldest first, so a new entry is appended to the end of the file. Eve
 
 **Decision.** `ci.yml` runs on Mondays at 07:17 UTC as well, and `composer mutate` lifts Composer's 300-second limit on a script.
 
-**Why.** A pull request or a push mutates only the files it changes, so a test weakened without a change under `includes/` can leave a mutant alive that no run reports. A full pass can take longer than 300 seconds, and Composer would then stop it.
+**Why.** A pull request or a push mutates only the files it changes, so a test weakened without a change under `includes/` can leave a mutant alive that no run reports. A full pass on a developer's machine can take longer than 300 seconds, and Composer would then stop it.
 
 **Rejected.** Mutating everything on every pull request, which repeats the work for files that did not change.
 
