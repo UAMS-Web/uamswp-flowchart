@@ -17,7 +17,7 @@ name: CI
 # `checks` job. One definition serves every UAMS-Web repository, so a plugin made from this
 # template does not carry a copy that drifts. The call switches on the three jobs only a
 # plugin runs (`floor-lint`, `download-archive`, `phpcs`), runs the unit suite on Windows and macOS too
-# with `all-platform-jobs: pest`, keeps the chain's default of mutation testing, and runs the plugin's
+# with `linux-only: false`, keeps the chain's default of mutation testing, and runs the plugin's
 # unit suite as `composer test:unit`. It also turns on `changed-tests`, which runs a pull
 # request's changed files under `tests/Unit` against the base branch's source and writes a
 # per-file report to the job summary; it reports and never gates (UAMS-Web/uams-claude-skills#865).
@@ -72,10 +72,10 @@ jobs:
     # newer chain, move the pin to the next tag.
     uses: UAMS-Web/uams-ci-workflows/.github/workflows/ci.yml@v0.39.6
     with:
-      # The chain runs every job on `ubuntu-latest` only unless a caller names more runners. The unit
-      # suite also runs on Windows and macOS, where the plugin is developed; every other job reads
-      # the same files on any platform (docs/DECISIONS.md).
-      all-platform-jobs: pest
+      # Every public plugin runs each job on the systems the chain classifies it for: the unit suite on
+      # Linux, Windows and macOS, where the plugin is developed, and the rest on Linux
+      # (docs/DECISIONS.md, UAMS-Web/uams-claude-skills#1387).
+      linux-only: false
       mutate-ignore-paths: includes
       # The chain selects changed files from `src` unless told otherwise; the plugin's code is in `includes`.
       mutate-paths: includes

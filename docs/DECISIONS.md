@@ -210,13 +210,13 @@ Entries run oldest first, so a new entry is appended to the end of the file. Eve
 
 **Companion.** https://github.com/UAMS-Web/uamswp-flowchart/issues/20; the build spec is #22
 
-## 2026-12-26 Only the unit suite runs on Windows and macOS, and the `legs` job goes (#49)
+## 2026-12-26 The jobs follow the runners of the shared chain, and the `legs` job goes (#49)
 
-**Decision.** The `checks` call sets `all-platform-jobs: pest` in place of `linux-only: false`, and the `legs` job is removed. Pest keeps its three runners, and every other job runs on Linux. This supersedes the runner part of the entry of 2026-11-12 (#30) and the entry of 2026-11-14 (#32), both copied from the plugin template with their issue numbers.
+**Decision.** The `checks` call keeps `linux-only: false`, so each job runs on the systems the shared chain classifies it for: the unit suite on Linux, Windows and macOS, the other jobs on Linux. The `legs` job is removed. This supersedes the runner part of the entry of 2026-11-12 (#30) and the entry of 2026-11-14 (#32), both copied from the plugin template with their issue numbers.
 
-**Why.** `legs` and `linux-only: false` prove each release of the shared chain, and `UAMS-Web/wordpress-plugin-template` does that for every repository. The other job they put on Windows and macOS, the audit of the mutation annotations, guards against a CRLF checkout, and `.gitattributes` pins LF.
+**Why.** `UAMS-Web/uams-claude-skills#1387` sets one rule for each type of job in every public plugin. Unit tests use file paths and run commands, which differ between systems, and the plugins are developed on Windows and macOS. `legs` proves each release of the shared chain, which `UAMS-Web/wordpress-plugin-template` does for every repository. Until the chain moves the audit of the mutation annotations to Linux, that job runs on three systems as well.
 
-**Rejected.** Dropping Pest on Windows and macOS as well, as the template decided for the plugins made from it (`UAMS-Web/wordpress-plugin-template#117`): later decisions in other public repositories keep those runs, and `UAMS-Web/uams-claude-skills#1387` asks which applies to every public plugin.
+**Rejected.** `all-platform-jobs: pest`, which keeps the audit of the annotations on Linux today, but has to be edited in each plugin that turns on another job the chain runs on three systems. Linux for every job, which `UAMS-Web/wordpress-plugin-template#117` chose and `UAMS-Web/uams-claude-skills#1387` supersedes.
 
 **Companion.** https://github.com/UAMS-Web/uamswp-flowchart/issues/49
 
