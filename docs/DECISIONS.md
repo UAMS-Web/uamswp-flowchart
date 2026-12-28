@@ -210,6 +210,20 @@ Entries run oldest first, so a new entry is appended to the end of the file. Eve
 
 **Companion.** https://github.com/UAMS-Web/uamswp-flowchart/issues/20; the build spec is #22
 
+## 2026-12-16 The org chart is drawn left to right, always, with at most 30 entries (#22)
+
+**Decision.**
+
+- **`uamswp/org-chart` draws its chart as a Mermaid `flowchart LR`**, whatever the chart's shape, with each box holding the title, the name (or "Vacant") and the second line on separate rows.
+- **A block holds at most 30 entries**, with a title of up to 80 characters, a name of up to 60 and a second line of up to 60.
+- **The editor warns when the drawn chart is wider than the block**, which a left-to-right chart reaches only past five levels on the Wide width or three on the Content width.
+
+**Why.** Measured in Chrome with the committed Mermaid 12.4.1 build, the Flowchart block's configuration and every field at its limit (`npm run measure:org`). A left-to-right chart's width grows with its depth, not with how many people report to one manager: 30 reports to one manager draw 620 px wide, and the 12-entry college example 592 px, so both show at full size on the Content width. Drawn top to bottom, the same 12 entries are 1,512 px wide and their text shrinks to 67% on the Wide width and 42% on the Content width; 12 reports to one manager are 2,088 px wide. Size is about 5.3 KB per entry either way: at 30 entries the largest chart is 161,034 bytes, 79% of the 204,800-byte cap, and at 40 two shapes are over it.
+
+**Rejected.** Top to bottom always: the common shape, a manager with several reports, shrinks below readable size at either width. Choosing the direction from the chart's shape: two layouts to test and support, and adding one entry could flip a published chart from one to the other. Stacking each manager's reports in columns (Mermaid subgraphs): a 21-entry chart with four deputies was still 3,048 px wide. A limit of 40 entries: over the cap for wide and bushy charts.
+
+**Companion.** https://github.com/UAMS-Web/uamswp-flowchart/issues/22; the build is specified in `docs/ORG-CHART-SPEC.md`
+
 ## 2026-12-26 The jobs follow the runners of the shared chain, and the `legs` job goes (#49)
 
 **Decision.** The `checks` call keeps `linux-only: false`, so each job runs on the systems the shared chain classifies it for: the unit suite on Linux, Windows and macOS, the other jobs on Linux. The `legs` job is removed. This supersedes the runner part of the entry of 2026-11-12 (#30) and the entry of 2026-11-14 (#32), both copied from the plugin template with their issue numbers.

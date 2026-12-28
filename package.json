@@ -5,6 +5,7 @@
         "spell": "node scripts/spell.mjs",
         "test:js": "node --test \"tests/js/*.test.js\"",
         "test:chart": "node tests/chart/check.mjs",
+        "measure:org": "node tests/chart/org-measure.mjs",
         "a11y:render": "php tests/a11y/render.php build/a11y",
         "a11y:check": "node tests/a11y/check.mjs build/a11y",
         "a11y:editor": "node tests/a11y/editor.mjs",
