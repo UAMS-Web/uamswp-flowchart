@@ -39,5 +39,5 @@
         </properties>
     </rule>
 
-    <config name="minimum_supported_wp_version" value="6.9"/>
+    <config name="minimum_supported_wp_version" value="6.8"/>
 </ruleset>
